@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publicacao": "ru-cardapio-automatico",
+  "aprovado_por": "HenriqueSagawa",
+  "data_aprovacao": "2026-12-02",
+  "escopo": "Autoriza a publicação do cardápio semanal do Restaurante Universitário capturado em https://ru.uem.br/ e a sua atualização automática após validação do coletor e dos schemas. As informações operacionais continuam dependendo de decisão manual registrada em lote de revisão.",
+  "campos_auto_atualizaveis": [
+    "cardapio"
+  ],
+  "campos_com_revisao_manual": [
+    "horarios",
+    "precos",
+    "pagamento",
+    "identificacao",
+    "fornecedores",
+    "endereco",
+    "contatos"
+  ],
+  "revisar_em": "2027-12-02",
+  "limitacoes": [
+    "O ano das datas do cardápio é inferido a partir da data da captura.",
+    "A fonte não informa a data de publicação do cardápio.",
+    "Mudanças diárias divulgadas no Instagram não são capturadas.",
+    "O cardápio pode mudar sem aviso prévio.",
+    "A atualização do arquivo só chega ao endpoint após reinício ou redeploy.",
+    "Contatos nominais e e-mails pessoais não fazem parte do escopo."
+  ]
+}
