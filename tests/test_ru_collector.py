@@ -96,7 +96,7 @@ def test_preview_is_not_publishable():
 
     assert preview["modo"] == "previa"
     assert preview["publicavel"] is False
-    assert preview["entrada"] == str(FIXTURE)
+    assert preview["entrada"] == FIXTURE.name
     assert preview["cardapio"]["periodo"]["inicio"] == "2026-11-30"
     assert preview["operacional"]["contatos"]["emails"] == [
         "sec-ru@exemplo.test",

@@ -578,7 +578,7 @@ def build_preview(cardapio: Cardapio, operacional: Operacional, html_path: Path)
     return {
         "modo": "previa",
         "publicavel": False,
-        "entrada": str(html_path),
+        "entrada": html_path.name,
         "proveniencia": {
             "fonte_url": (
                 "O campo fonte.url aponta para a página principal do RU; "
