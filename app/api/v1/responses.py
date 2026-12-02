@@ -12,3 +12,8 @@ DETAIL_ERRORS = {
     500: {"model": ErrorResponse},
     503: {"model": ErrorResponse},
 }
+
+SINGLETON_ERRORS = {
+    500: {"model": ErrorResponse},
+    503: {"model": ErrorResponse},
+}
