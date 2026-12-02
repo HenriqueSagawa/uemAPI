@@ -190,3 +190,22 @@ sources:
       Corrobora a categoria de formação; não substitui o grau profissional
       Engenheiro Agrícola nem comprova ofertas, vagas ou status atuais fora do edital.
       Conferência em reviews/2026-10-22-pendencias/README.md.
+
+  ru_uem:
+    dataset: ru
+    url: "https://ru.uem.br/"
+    type: html
+    collector: ru
+    access: public
+    role: primary
+    status: candidate
+    last_verified: "2026-12-02"
+    review_interval_days: 7
+    reuse_conditions: not_verified
+    notes: >-
+      Página principal do Restaurante Universitário. O cardápio é atualizado
+      semanalmente e as informações operacionais passam por revisão separada.
+      A fonte não informa o ano das datas nem a data de publicação; mudanças
+      diárias divulgadas no Instagram não são capturadas. Captura de
+      30/11 a 04/12/2026 conferida durante o desenvolvimento do coletor.
+      A promoção para approved depende da primeira captura publicada.
