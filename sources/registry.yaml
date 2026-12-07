@@ -198,8 +198,8 @@ sources:
     collector: ru
     access: public
     role: primary
-    status: candidate
-    last_verified: "2026-12-02"
+    status: approved
+    last_verified: "2026-12-07"
     review_interval_days: 7
     reuse_conditions: not_verified
     notes: >-
@@ -208,4 +208,6 @@ sources:
       A fonte não informa o ano das datas nem a data de publicação; mudanças
       diárias divulgadas no Instagram não são capturadas. Captura de
       30/11 a 04/12/2026 conferida durante o desenvolvimento do coletor.
-      A promoção para approved depende da primeira captura publicada.
+      Primeira captura publicada em reviews/ru/2026-12-07/ (cardápio de
+      07/12 a 11/12/2026, com as duas linhas rotuladas 09/12 descartadas
+      por data repetida na fonte; operacional revisado manualmente).
