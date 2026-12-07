@@ -201,7 +201,7 @@ sources:
     status: approved
     last_verified: "2026-12-07"
     review_interval_days: 7
-    reuse_conditions: not_verified
+    reuse_conditions: verified
     notes: >-
       Página principal do Restaurante Universitário. O cardápio é atualizado
       semanalmente e as informações operacionais passam por revisão separada.
@@ -211,3 +211,6 @@ sources:
       Primeira captura publicada em reviews/ru/2026-12-07/ (cardápio de
       07/12 a 11/12/2026, com as duas linhas rotuladas 09/12 descartadas
       por data repetida na fonte; operacional revisado manualmente).
+      Reutilização verificada por HenriqueSagawa em 2026-12-07 para os campos
+      publicados, conforme reviews/ru-publicacao/; não constitui licença geral
+      de reutilização da página institucional.
