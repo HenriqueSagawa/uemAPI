@@ -40,12 +40,22 @@ class DiaCardapio(StrictModel):
     vegetariano: list[Annotated[str, Field(min_length=1)]] = Field(min_length=1)
 
 
+class DiaDescartado(StrictModel):
+    """Linha do cardápio publicada pela fonte, mas sem data comprovável."""
+
+    rotulo_origem: str = Field(pattern=r"^\d{2}/\d{2}$")
+    motivo: str = Field(min_length=1)
+    tradicional: list[Annotated[str, Field(min_length=1)]] = Field(min_length=1)
+    vegetariano: list[Annotated[str, Field(min_length=1)]] = Field(min_length=1)
+
+
 class Cardapio(StrictModel):
     fonte: Fonte
     periodo: Periodo
     ano_inferido: bool
     aviso: str = Field(min_length=1)
     dias: list[DiaCardapio] = Field(min_length=1)
+    dias_descartados: list[DiaDescartado] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def require_consistent_week(self) -> "Cardapio":
