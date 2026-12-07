@@ -158,10 +158,35 @@ def test_rejects_unknown_hour_label():
         collect_ru(html, CAPTURED_AT)
 
 
-def test_rejects_duplicate_dates():
-    html = _fixture().replace("<strong>01/12</strong>", "<strong>30/11</strong>")
+def test_discards_days_with_duplicate_dates():
+    html = _fixture().replace("<strong>03/12</strong>", "<strong>02/12</strong>")
 
-    with pytest.raises(RuSourceError, match="datas duplicadas"):
+    cardapio, _ = collect_ru(html, CAPTURED_AT)
+
+    assert [dia.data for dia in cardapio.dias] == [
+        date(2026, 11, 30),
+        date(2026, 12, 1),
+        date(2026, 12, 4),
+    ]
+    assert cardapio.periodo.inicio == date(2026, 11, 30)
+    assert cardapio.periodo.fim == date(2026, 12, 4)
+    assert [dia.rotulo_origem for dia in cardapio.dias_descartados] == ["02/12", "02/12"]
+    assert cardapio.dias_descartados[0].tradicional != cardapio.dias_descartados[1].tradicional
+    assert all("não pode ser comprovado" in dia.motivo for dia in cardapio.dias_descartados)
+
+
+def test_keeps_no_discarded_days_when_dates_are_unique():
+    cardapio, _ = collect_ru(_fixture(), CAPTURED_AT)
+
+    assert cardapio.dias_descartados == []
+
+
+def test_rejects_menu_when_every_date_is_duplicated():
+    html = _fixture()
+    for label in ("01/12", "02/12", "03/12", "04/12"):
+        html = html.replace(f"<strong>{label}</strong>", "<strong>30/11</strong>")
+
+    with pytest.raises(RuSourceError, match="sem dias com data única"):
         collect_ru(html, CAPTURED_AT)
 
 
