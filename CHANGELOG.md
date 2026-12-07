@@ -14,6 +14,11 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Modelos de issue para bugs, correções de dados e funcionalidades.
 - Modelo de pull request e arquivo de mantenedores (CODEOWNERS).
 - Este changelog.
+- Restaurante Universitário: primeira captura real publicada em `data/ru/`
+  (cardápio de 07/12 a 11/12/2026 e informações operacionais revisadas) e fonte
+  `ru_uem` promovida para `approved`.
+- Campo `dias_descartados` no cardápio do RU para linhas com data repetida na
+  fonte, que não podem ser atribuídas a um dia.
 
 ## [0.1.0] - 2026-11-20
 

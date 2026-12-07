@@ -50,6 +50,18 @@ o atual e o seguinte, aplica virada de ano quando necessário e exige:
 Empate ou ausência de semana válida interrompe a geração e exige revisão.
 O campo `ano_inferido` fica sempre `true`.
 
+## Datas repetidas na fonte
+
+Quando a página publica o mesmo `dd/mm` em mais de uma linha, não há como
+comprovar qual linha corresponde à data real. O coletor não corrige nem
+redistribui as datas: todas as linhas com o rótulo repetido saem de `dias` e
+vão para `dias_descartados`, com `rotulo_origem`, `motivo` e os pratos como
+aparecem na fonte. O período e a inferência do ano usam apenas os dias com data
+única; se nenhum restar, a geração falha.
+
+A primeira captura publicada (7/12/2026) teve esse caso: a página mostrava
+`09/12` duas vezes, e as duas linhas foram descartadas.
+
 ## Coleta
 
 ```bash
@@ -160,6 +172,8 @@ sucesso; com `--require`, falha. Com dados publicados, ele confere:
 ## Limitações
 
 - O ano das datas do cardápio é inferido.
+- Linhas com data repetida na fonte ficam fora de `dias` e aparecem em
+  `dias_descartados`.
 - A fonte não informa a data de publicação.
 - Mudanças diárias anunciadas no Instagram não são capturadas.
 - O cardápio pode mudar sem aviso prévio.
