@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "tipo": "operacional",
+  "decisao": "aprovado",
+  "automatico": false,
+  "justificativa": "Revisão manual de HenriqueSagawa em 07/12/2026: horários, preços, pagamento, identificação, fornecedores, endereço e e-mails gerais conferidos com o texto da página capturada. O link de consulta de pagamentos aponta para '#', por isso consulta_url fica nulo.",
+  "evidencias": [
+    "https://ru.uem.br/",
+    "capturas.json",
+    "previa.json"
+  ],
+  "data_decisao": "2026-12-07T13:18:27-03:00",
+  "impressao": "c11726e5c9e70f0c5ebc1480d924148b1efa694322a2d70ffeb1a252e8f8b7bd"
+}
