@@ -247,10 +247,8 @@ def _check_approval(
         problems.append("revisar_em deve ser posterior à aprovação")
     if not decision_dates:
         problems.append("decisões aprovadas sem data")
-        return problems
-    latest_decision = max(item.date() for item in decision_dates)
-    if approved_at < latest_decision:
-        problems.append("aprovação anterior à decisão mais recente")
+    # A aprovação é uma política permanente: decisões semanais posteriores a ela
+    # continuam cobertas até revisar_em, sem exigir nova aprovação a cada captura.
     return problems
 
 

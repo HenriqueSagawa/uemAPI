@@ -140,6 +140,27 @@ def test_approval_must_cover_the_operational_fields(ru_workspace):
         _validate(ru_workspace)
 
 
+def test_decisions_after_the_approval_remain_covered(ru_workspace):
+    _rewrite(ru_workspace.approval, data_aprovacao="2026-11-01")
+
+    report = _validate(ru_workspace)
+
+    assert report["publicavel"] is True
+
+
+def test_committed_ru_snapshot_is_publicable():
+    report = validate_ru_script.validate_ru(
+        ROOT / "data",
+        ROOT / "reviews" / "ru-inputs.json",
+        ROOT / "reviews" / "ru-publicacao" / "aprovacao.json",
+        ROOT / "sources" / "registry.yaml",
+        today=date(2026, 12, 7),
+    )
+
+    assert report["cardapio"]["dias"] == 3
+    assert report["operacional"]["decisao"] == "aprovado"
+
+
 def test_expired_approval_is_rejected(ru_workspace):
     with pytest.raises(validate_ru_script.RuValidationError, match="aprovação do RU vencida"):
         _validate(ru_workspace, today=date(2028, 1, 1))
