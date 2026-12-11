@@ -169,6 +169,72 @@ sucesso; com `--require`, falha. Com dados publicados, ele confere:
 - fonte `ru_uem` aprovada, verificada, dentro do intervalo de revisão e
   declarando o dataset `ru`.
 
+## Automação semanal
+
+O workflow [`.github/workflows/ru-weekly.yml`](../.github/workflows/ru-weekly.yml)
+roda segunda e terça às 12:00 de Brasília (15:00 UTC). A terça cobre o cardápio
+publicado com atraso; quando nada mudou, a execução não grava nada.
+
+Cada execução:
+
+1. confere os pré-requisitos com `python scripts/ru_weekly.py --gate-only`:
+   `data/ru/` publicado, aprovação vigente em `reviews/ru-publicacao/` e fonte
+   `ru_uem` com `status: approved` e `reuse_conditions: verified`;
+2. baixa `https://ru.uem.br/` e registra `consultado_em` no fuso de Brasília;
+3. roda `scripts/ru_weekly.py`, que compara a captura com `data/ru/` ignorando
+   o horário da consulta. Se o cardápio mudou, grava o lote
+   `reviews/ru/AAAA-MM-DD/` (com sufixo `-2`, `-3`… numa segunda captura no
+   mesmo dia), atualiza `data/ru/cardapio.json`, aponta a entrada `cardapio` de
+   `reviews/ru-inputs.json` para o lote novo e renova `last_verified` da fonte;
+   um cardápio de semana anterior à publicada é recusado;
+4. valida com `pytest`, `validate_sources.py`, `validate_ru.py --require` e
+   `update_ru.py --check`;
+5. anexa a captura, o relatório e o diff como artefato por 30 dias;
+6. envia o commit para a branch e, se o segredo `RU_DEPLOY_HOOK_URL` existir,
+   chama o hook de deploy.
+
+O operacional nunca é gravado pela automação. Quando a captura diverge de
+`data/ru/operacional.json`, a execução abre (ou comenta) a issue
+"RU: informações operacionais mudaram na fonte" para revisão manual.
+
+### Ativação
+
+O agendamento só publica quando a variável de repositório `RU_WEEKLY_ENABLED`
+vale `true`. Ela deve ser ligada somente depois da primeira publicação
+(`reviews/ru/2026-12-07/`) e da aprovação permanente estarem na branch padrão:
+
+1. mescle as fases anteriores na branch padrão (o GitHub só agenda e só oferece
+   o botão manual para workflows presentes nela);
+2. rode **Actions → ru-weekly → Run workflow** com `publicar` desmarcado. É um
+   ensaio: captura, gera o lote e valida, sem enviar nada. Confira o resumo e o
+   artefato;
+3. se quiser, rode de novo com `publicar` marcado para enviar a primeira
+   atualização;
+4. em **Settings → Secrets and variables → Actions → Variables**, crie
+   `RU_WEEKLY_ENABLED=true`.
+
+Para pausar a automação, mude a variável para outro valor.
+
+Pelo terminal, com o GitHub CLI:
+
+```bash
+gh workflow run ru-weekly.yml -f publicar=false
+gh variable set RU_WEEKLY_ENABLED --body true
+```
+
+O commit é enviado com o `GITHUB_TOKEN`. Se a branch padrão tiver proteção que
+exija pull request, libere o GitHub Actions na regra ou rode apenas o ensaio.
+Commits feitos com o `GITHUB_TOKEN` não disparam o workflow `tests`; por isso a
+própria rotina roda as verificações antes do envio.
+
+### Deploy
+
+O repositório não define um alvo de deploy; há apenas o `Dockerfile`. Como o
+endpoint lê `data/ru/` só ao iniciar, a rotina aceita um hook genérico: cadastre
+em **Secrets** a URL `RU_DEPLOY_HOOK_URL` (por exemplo, o deploy hook do Render,
+Railway ou Coolify) e ela recebe um `POST` após cada envio bem-sucedido. Sem o
+segredo, o passo é ignorado.
+
 ## Limitações
 
 - O ano das datas do cardápio é inferido.
@@ -180,4 +246,5 @@ sucesso; com `--require`, falha. Com dados publicados, ele confere:
 - A página não lista empresas fornecedoras; publica regras de entrega,
   documentação fiscal e pagamento.
 - Contatos pessoais não fazem parte do escopo.
-- A atualização do arquivo só chega ao endpoint após reinício ou redeploy.
+- A atualização do arquivo só chega ao endpoint após reinício ou redeploy;
+  a automação chama o hook de deploy quando ele está configurado.

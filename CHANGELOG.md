@@ -19,6 +19,10 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   `ru_uem` promovida para `approved`.
 - Campo `dias_descartados` no cardápio do RU para linhas com data repetida na
   fonte, que não podem ser atribuídas a um dia.
+- Workflow `ru-weekly` e `scripts/ru_weekly.py`: atualização semanal automática
+  do cardápio do RU, com ensaio via `workflow_dispatch`, agendamento ligado pela
+  variável `RU_WEEKLY_ENABLED`, issue para mudanças no operacional e hook de
+  deploy opcional (`RU_DEPLOY_HOOK_URL`).
 
 ## [0.1.0] - 2026-11-20
 
