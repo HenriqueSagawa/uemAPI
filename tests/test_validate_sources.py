@@ -46,12 +46,18 @@ def test_accepts_the_committed_registry():
     assert sources["campi_uem"]["status"] == "approved"
     assert sources["campi_uem"]["reuse_conditions"] == "verified"
     assert sources["campi_uem"]["review_interval_days"] == 180
+    assert sources["ru_uem"]["dataset"] == "ru"
+    assert sources["ru_uem"]["collector"] == "ru"
 
 
 def test_validates_datasets_declared_as_single_value_or_list(registry):
     validated = validate_sources.validate_registry(registry)
     assert list(validated) == ["fonte_publica"]
     assert validated["fonte_publica"]["dataset"] == ["campi", "centros"]
+
+    raw = copy.deepcopy(registry)
+    raw["sources"]["fonte_publica"]["dataset"] = "ru"
+    assert validate_sources.validate_registry(raw)["fonte_publica"]["dataset"] == "ru"
 
 
 def _invalid(registry: dict, **changes) -> dict:

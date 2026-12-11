@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "tipo": "cardapio",
+  "decisao": "aprovado",
+  "automatico": true,
+  "justificativa": "Atualização semanal do cardápio validada pelo coletor e pelos schemas.",
+  "evidencias": [
+    "https://ru.uem.br/",
+    "capturas.json",
+    "previa.json"
+  ],
+  "data_decisao": "2026-12-07T13:06:53-03:00",
+  "impressao": "d036ba1cf75f39f775f4a0fecb66cf07ea05f4aa65f452fe0861db8360725b55"
+}

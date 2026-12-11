@@ -1,6 +1,6 @@
 # Inventário inicial de fontes da uemAPI
 
-Revisão inicial: 25 de setembro de 2026; índice dos centros reconferido em 26 de setembro. A tabela inicial cobre as sete URLs originalmente propostas em `sources/registry.yaml`; as conferências posteriores e fontes de apoio estão registradas ao final. As três fontes usadas pelo snapshot v0.1.0 (`campi_uem`, `centros_pld` e `cursos_graduacao`) estão **aprovadas** para o escopo da [publicação](../reviews/2026-11-20-publicacao/README.md); as demais permanecem **candidatas**. Acesso público à página confirma que ela pode ser lida sem login; não confirma permissão para coleta automatizada ou redistribuição de um dataset.
+Revisão inicial: 25 de setembro de 2026; índice dos centros reconferido em 26 de setembro. A tabela inicial cobre as sete URLs originalmente propostas em `sources/registry.yaml`; as conferências posteriores e fontes de apoio estão registradas ao final. As três fontes usadas pelo snapshot v0.1.0 (`campi_uem`, `centros_pld` e `cursos_graduacao`) estão **aprovadas** para o escopo da [publicação](../reviews/2026-11-20-publicacao/README.md). Na v0.2.0, a página do Restaurante Universitário (`ru_uem`) foi incluída e aprovada para o [cardápio e as informações operacionais](#restaurante-universitário-v020). As demais permanecem **candidatas**. Acesso público à página confirma que ela pode ser lida sem login; não confirma permissão para coleta automatizada ou redistribuição de um dataset.
 
 | Fonte | Dados observados | Uso proposto | Limite encontrado |
 | --- | --- | --- | --- |
@@ -66,3 +66,22 @@ normalizações continuam candidatas e não são referenciadas pelos registros
 publicados. O escopo, as contagens e as limitações estão em
 [`reviews/2026-11-20-publicacao/`](../reviews/2026-11-20-publicacao/README.md).
 A aprovação não constitui licença geral nem valida coleta futura sem nova revisão.
+
+## Restaurante Universitário (v0.2.0)
+
+A fonte `ru_uem` foi incluída no catálogo durante a implementação do RU e
+aprovada em 7 de dezembro de 2026, junto com a primeira captura publicada em
+[`reviews/ru/2026-12-07/`](../reviews/ru/2026-12-07/).
+
+| Fonte | Dados observados | Uso | Limite encontrado |
+| --- | --- | --- | --- |
+| [Página principal do RU](https://ru.uem.br/) | Cardápio da semana com rótulos `dd/mm`, opções tradicional e vegetariana, preços por categoria, formas de pagamento, identificação, horários, regras para fornecedores, endereço e canais institucionais. | Única fonte do endpoint `/v1/ru`. | Não informa o ano das datas nem a data de publicação; já publicou o mesmo `dd/mm` em duas linhas; contatos nominais aparecem na página e são descartados. A página `/cardapio-1` já esteve desatualizada e não é usada. Mudanças anunciadas no Instagram não são cobertas. |
+
+Diferente das fontes acadêmicas, `ru_uem` tem `review_interval_days: 7`, porque
+o cardápio muda toda semana. A [aprovação permanente](../reviews/ru-publicacao/README.md)
+autoriza a atualização automática **apenas** do cardápio; a rotina semanal
+(`.github/workflows/ru-weekly.yml`) renova `last_verified` a cada cardápio
+publicado. Horários, preços, pagamento, identificação, fornecedores, endereço e
+contatos continuam exigindo decisão manual registrada em lote. A reutilização foi
+verificada para os campos publicados e não constitui licença geral da página
+institucional. O fluxo completo está em [`docs/ru.md`](ru.md).

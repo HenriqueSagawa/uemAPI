@@ -160,3 +160,18 @@ registra o escopo da v0.1.0, as fontes aprovadas e as limitações do snapshot. 
 determinística e o catálogo de fontes. Uma revisão técnica posterior não altera
 `data/` automaticamente: é preciso gerar o snapshot, revisar o diff e registrar
 uma nova aprovação.
+
+## Restaurante Universitário
+
+O RU tem um fluxo próprio, porque o cardápio muda toda semana e as informações
+operacionais não. Os lotes ficam em `reviews/ru/AAAA-MM-DD/` e são gerados por
+`scripts/update_ru.py --batch-dir`. O manifesto
+[`reviews/ru-inputs.modelo.json`](../reviews/ru-inputs.modelo.json) liga cada
+parte publicada à prévia e à decisão correspondente.
+
+O cardápio pode ser aprovado automaticamente pelo coletor; horários, preços,
+pagamento, identificação, fornecedores, endereço e contatos exigem decisão
+manual. A política permanente está em
+[`reviews/ru-publicacao/`](../reviews/ru-publicacao/README.md) e é conferida por
+`scripts/validate_ru.py`. O procedimento completo está em
+[`docs/ru.md`](ru.md).

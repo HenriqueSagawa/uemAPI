@@ -43,5 +43,6 @@ jobs:
               "departamentos": 49,
               "cursos": 67,
           }, health
+          assert health["ru"] == {"cardapio": "ready", "operacional": "ready"}, health
           print(health)
           PY

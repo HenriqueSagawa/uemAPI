@@ -2,12 +2,12 @@
 
 # uemAPI
 
-**Câmpus, centros, departamentos e cursos da Universidade Estadual de Maringá em uma API REST,<br>com a origem e a data de consulta de cada registro.**
+**Câmpus, centros, departamentos, cursos e o Restaurante Universitário da Universidade Estadual de Maringá<br>em uma API REST, com a origem e a data de consulta de cada registro.**
 
 <br>
 
 [![Testes](https://img.shields.io/github/actions/workflow/status/HenriqueSagawa/uemAPI/tests.yml?branch=main&style=flat-square&label=testes)](https://github.com/HenriqueSagawa/uemAPI/actions/workflows/tests.yml)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.0-2f4f8f?style=flat-square)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0-2f4f8f?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f?style=flat-square)](LICENSE)
@@ -55,7 +55,7 @@
 
 ## Visão geral
 
-As informações básicas sobre a estrutura da UEM estão espalhadas por vários sites: uma página lista os câmpus, outra os centros de ensino, os departamentos aparecem dentro das páginas de cada centro e os cursos ficam em um portal próprio da Pró-Reitoria de Ensino. A uemAPI junta tudo isso em quatro conjuntos de dados com identificadores estáveis, consultáveis por HTTP.
+As informações básicas sobre a estrutura da UEM estão espalhadas por vários sites: uma página lista os câmpus, outra os centros de ensino, os departamentos aparecem dentro das páginas de cada centro e os cursos ficam em um portal próprio da Pró-Reitoria de Ensino. A uemAPI junta tudo isso em quatro conjuntos de dados com identificadores estáveis, consultáveis por HTTP. Desde a v0.2.0, ela também traz o cardápio da semana e as informações de funcionamento do Restaurante Universitário (RU).
 
 Duas decisões de projeto explicam boa parte do que você vai encontrar aqui.
 
@@ -63,16 +63,18 @@ Duas decisões de projeto explicam boa parte do que você vai encontrar aqui.
 
 **Dado não comprovado fica `null`.** A API não preenche por semelhança de nome nem por dedução. Se ninguém verificou a qual centro um curso pertence, o campo é `null`, e não um palpite que pareça razoável. Isso deixa algumas lacunas visíveis no snapshot atual, que estão listadas com todas as letras em [Limitações conhecidas](#limitações-conhecidas).
 
-### O que está publicado na v0.1.0
+### O que está publicado na v0.2.0
 
-| Conjunto | Registros | Identificador | Fonte |
-| --- | ---: | --- | --- |
-| Câmpus | 7 | `id` (`sede`, `crc`, `cau`...) | `campi_uem` |
-| Centros de ensino | 7 | `sigla` (`CCA`, `CTC`...) | `centros_pld` |
-| Departamentos | 49 | `sigla` (`DIN`, `DEM`...) | `centros_pld` |
-| Cursos presenciais de graduação | 67 | `id` (`sede-medicina`...) | `cursos_graduacao` |
+| Conjunto | Registros | Identificador | Fonte | Atualização |
+| --- | ---: | --- | --- | --- |
+| Câmpus | 7 | `id` (`sede`, `crc`, `cau`...) | `campi_uem` | revisão manual |
+| Centros de ensino | 7 | `sigla` (`CCA`, `CTC`...) | `centros_pld` | revisão manual |
+| Departamentos | 49 | `sigla` (`DIN`, `DEM`...) | `centros_pld` | revisão manual |
+| Cursos presenciais de graduação | 67 | `id` (`sede-medicina`...) | `cursos_graduacao` | revisão manual |
+| Cardápio semanal do RU | 1 semana | `periodo` | `ru_uem` | automática, semanal |
+| Informações operacionais do RU | 1 | `ru` | `ru_uem` | revisão manual |
 
-A captura mais recente usada no snapshot é de `2026-10-22T17:58:32Z`. Cursos de graduação a distância (EaD) e pós-graduação não fazem parte desta versão.
+A captura mais recente do snapshot acadêmico é de `2026-10-22T17:58:32Z`; a primeira captura publicada do RU é de `2026-12-07T13:06:53-03:00`. Cursos de graduação a distância (EaD) e pós-graduação não fazem parte desta versão.
 
 <br>
 
@@ -115,14 +117,18 @@ curl http://127.0.0.1:8000/v1/health
 ```json
 {
   "status": "ready",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "datasets": {
     "campi": 7,
     "centros": 7,
     "departamentos": 49,
     "cursos": 67
   },
-  "snapshot_consultado_em": "2026-10-22T17:58:32.788772Z"
+  "snapshot_consultado_em": "2026-10-22T17:58:32.788772Z",
+  "ru": {
+    "cardapio": "ready",
+    "operacional": "ready"
+  }
 }
 ```
 
@@ -140,6 +146,9 @@ curl "http://127.0.0.1:8000/v1/departamentos?centro=CCE"
 
 # Cursos de um câmpus
 curl "http://127.0.0.1:8000/v1/cursos?campus=cau"
+
+# Cardápio da semana do RU
+curl http://127.0.0.1:8000/v1/ru/cardapio
 
 # Um curso específico
 curl http://127.0.0.1:8000/v1/cursos/sede-ciencia-da-computacao
@@ -255,8 +264,10 @@ curl "http://127.0.0.1:8000/v1/campi?page=9"
 | `GET` | [`/v1/departamentos/{sigla}`](#get-v1departamentossigla) | Um departamento | |
 | `GET` | [`/v1/cursos`](#get-v1cursos) | Lista de cursos | `campus`, `centro`, `grau`, `modalidade` |
 | `GET` | [`/v1/cursos/{id}`](#get-v1cursosid) | Um curso | |
+| `GET` | [`/v1/ru`](#get-v1ru) | Cardápio e informações operacionais do RU | |
+| `GET` | [`/v1/ru/cardapio`](#get-v1rucardapio) | Só o cardápio da semana | |
 
-Todas as listas aceitam `page` e `page_size`, descritos em [Convenções](#convenções-da-api).
+Todas as listas aceitam `page` e `page_size`, descritos em [Convenções](#convenções-da-api). As rotas do RU devolvem um objeto único, sem envelope `data` nem paginação.
 
 ---
 
@@ -271,15 +282,21 @@ Informa se o snapshot foi carregado e quantos registros cada conjunto tem. Serve
 
 Quando está indisponível, o corpo continua no mesmo formato, com `datasets` vazio e `snapshot_consultado_em` nulo. `snapshot_consultado_em` é a data de consulta mais recente entre todos os registros carregados.
 
+O campo `ru` informa, separadamente, se o cardápio e as informações operacionais do RU foram carregados (`ready` ou `unavailable`). Ele não altera `status` nem o código HTTP: o RU é carregado de forma independente do snapshot acadêmico.
+
 <details>
 <summary>Exemplo de resposta com o serviço sem dados</summary>
 
 ```json
 {
   "status": "unavailable",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "datasets": {},
-  "snapshot_consultado_em": null
+  "snapshot_consultado_em": null,
+  "ru": {
+    "cardapio": "unavailable",
+    "operacional": "unavailable"
+  }
 }
 ```
 
@@ -572,6 +589,92 @@ Devolve um curso pelo `id`, no formato `<campus>-<nome-sem-acentos-com-hifens>`.
 
 </details>
 
+---
+
+### `GET /v1/ru`
+
+Devolve o Restaurante Universitário completo: o cardápio da semana e as informações operacionais (horários, preços, pagamento, identificação, fornecedores, endereço e contatos institucionais). Exige as duas partes carregadas; se faltar qualquer uma, responde `503 data_unavailable`.
+
+<details>
+<summary>Exemplo resumido: <code>/v1/ru</code></summary>
+
+```json
+{
+  "id": "ru",
+  "nome": "Restaurante Universitário",
+  "cardapio": { "...": "mesmo formato de /v1/ru/cardapio" },
+  "operacional": {
+    "fonte": {
+      "source_id": "ru_uem",
+      "url": "https://ru.uem.br/",
+      "consultado_em": "2026-12-07T13:06:53-03:00"
+    },
+    "horarios": {
+      "refeicoes": [
+        { "id": "cafe-da-manha", "rotulo": "Café da manhã", "inicio": "06:40", "fim": "07:40", "texto_original": "06h40 às 07h40" }
+      ],
+      "venda_tickets": ["..."],
+      "almoxarifado": ["..."],
+      "administrativo": ["..."]
+    },
+    "precos": [
+      { "id": "alunos", "categoria": "Alunos", "descricao": null, "valor_centavos": 390, "moeda": "BRL", "texto_original": "R$ 3,90" }
+    ],
+    "pagamento": { "formas": ["debito", "credito", "pix", "dinheiro"], "aviso": "Valores e formas de pagamento podem ser atualizados." },
+    "identificacao": {
+      "exigencias": [{ "publico": "alunos", "documento": "R.A." }],
+      "alternativa": "..."
+    },
+    "fornecedores": { "entrega": { "...": "..." }, "documentacao": { "...": "..." }, "pagamento": { "...": "..." } },
+    "endereco": { "texto": "...", "cep": "87020-900", "cidade": "Maringá", "uf": "PR", "telefone": "(44) 3011-4379" },
+    "contatos": { "emails": ["sec-ru@uem.br", "compras-ru@uem.br"], "telefones": ["(44) 3011-4379"] }
+  }
+}
+```
+
+</details>
+
+### `GET /v1/ru/cardapio`
+
+Devolve só o cardápio da semana. Continua disponível quando apenas as informações operacionais estão ausentes. Responde `503 data_unavailable` quando o cardápio não foi carregado.
+
+A página do RU mostra as datas como `dd/mm`; o ano é inferido pela semana mais próxima da captura, e por isso `ano_inferido` é sempre `true`. Quando a fonte publica a mesma data em mais de uma linha, essas linhas saem de `dias` e vão para `dias_descartados`, com os pratos como aparecem na página.
+
+<details>
+<summary>Exemplo resumido: <code>/v1/ru/cardapio</code></summary>
+
+```json
+{
+  "fonte": {
+    "source_id": "ru_uem",
+    "url": "https://ru.uem.br/",
+    "consultado_em": "2026-12-07T13:06:53-03:00"
+  },
+  "periodo": { "inicio": "2026-12-07", "fim": "2026-12-11" },
+  "ano_inferido": true,
+  "aviso": "ATENÇÃO: O cardápio semanal está sujeito a alterações, sem aviso prévio, por motivos operacionais e de abastecimento.",
+  "dias": [
+    {
+      "data": "2026-12-07",
+      "dia_semana": "segunda-feira",
+      "rotulo_origem": "07/12",
+      "tradicional": ["Estrogonofe de Carne / Estrogonofe de Frango", "Espaguete ao Alho e Óleo"],
+      "vegetariano": ["Estrogonofe Vegetariano / PTS (vegano)", "Espaguete ao Alho e Óleo"]
+    }
+  ],
+  "dias_descartados": [
+    {
+      "rotulo_origem": "09/12",
+      "motivo": "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado.",
+      "tradicional": ["Pernil Assado", "Purê de Batata"],
+      "vegetariano": ["PTS ao Molho Vermelho", "Purê de Batata"]
+    }
+  ]
+}
+```
+
+</details>
+
 <br>
 
 ## Erros
@@ -595,7 +698,7 @@ Os erros das rotas de dados seguem sempre o mesmo envelope:
 | `404` | `not_found` | O `id` ou a `sigla` pedidos não existem. `details` traz o valor recebido. |
 | `422` | `validation_error` | Parâmetro inválido: `page` menor que 1, `page_size` fora de 1 a 100, filtro vazio. |
 | `500` | `internal_error` | Falha inesperada. O detalhe vai para o log do servidor, não para a resposta. |
-| `503` | `data_unavailable` | O snapshot não foi carregado. Todas as rotas de dados respondem assim até ele estar disponível. |
+| `503` | `data_unavailable` | O snapshot não foi carregado. Todas as rotas de dados respondem assim até ele estar disponível. Nas rotas do RU, vale para a parte do RU que a rota exige. |
 
 Uma observação para quem escreve clientes: rotas que não existem (`404`) e métodos não permitidos (`405`) são tratados pelo próprio FastAPI e respondem no formato padrão dele, `{ "detail": "Not Found" }`, sem o envelope `error`.
 
@@ -620,7 +723,7 @@ Todo registro, de qualquer conjunto, tem estes campos:
 
 | Campo | Tipo | Descrição |
 | --- | --- | --- |
-| `source_id` | `string` | Identificador da fonte no [catálogo](sources/registry.yaml): `campi_uem`, `centros_pld` ou `cursos_graduacao`. |
+| `source_id` | `string` | Identificador da fonte no [catálogo](sources/registry.yaml): `campi_uem`, `centros_pld`, `cursos_graduacao` ou `ru_uem`. |
 | `url` | `string` (URL) | Página consultada. Para cursos, aponta para a página de detalhe daquele curso. |
 | `consultado_em` | `string` (data e hora) | Momento da captura. Sempre com fuso horário. |
 
@@ -657,6 +760,32 @@ Todo registro, de qualquer conjunto, tem estes campos:
 | `campus_id` | `string` \| `null` | ID do câmpus. |
 | `centro_sigla` | `string` \| `null` | Hoje é `null` em todos os registros. |
 | `departamento_sigla` | `string` \| `null` | Hoje é `null` em todos os registros. |
+
+### Restaurante Universitário
+
+O RU não segue os campos comuns: é um objeto único (`id: "ru"`) com duas partes, cada uma com a sua própria `fonte`.
+
+**Cardápio**
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `periodo` | `object` | `inicio` e `fim` da semana, em `AAAA-MM-DD`. |
+| `ano_inferido` | `boolean` | Sempre `true`: a fonte não mostra o ano. |
+| `aviso` | `string` | Aviso publicado pelo RU junto do cardápio. |
+| `dias` | `object[]` | `data`, `dia_semana`, `rotulo_origem` (`dd/mm` da página), `tradicional` e `vegetariano`. Dias úteis da mesma semana, em ordem. |
+| `dias_descartados` | `object[]` | Linhas com data repetida na fonte: `rotulo_origem`, `motivo`, `tradicional` e `vegetariano`. |
+
+**Operacional**
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `horarios` | `object` | `refeicoes`, `venda_tickets`, `almoxarifado` e `administrativo`; cada horário traz `id`, `rotulo`, `inicio` e `fim` em `HH:MM` e o `texto_original`. |
+| `precos` | `object[]` | `id`, `categoria`, `descricao`, `valor_centavos` (inteiro), `moeda` (`BRL`) e `texto_original`. |
+| `pagamento` | `object` | `formas` (`debito`, `credito`, `pix`, `dinheiro`) e `aviso`. |
+| `identificacao` | `object` | Documento exigido por público e a `alternativa` aceita. |
+| `fornecedores` | `object` | Regras de entrega, documentação e pagamento para fornecedores. Não lista empresas. |
+| `endereco` | `object` | `texto`, `cep`, `cidade`, `uf` e `telefone`. |
+| `contatos` | `object` | Só e-mails institucionais e o telefone geral. Contatos pessoais são descartados. |
 
 ### Relações
 
@@ -744,15 +873,16 @@ O que importa para quem consome é que **o ID não muda quando o nome muda**. O 
 
 ### Fontes
 
-Só três fontes alimentam o snapshot. As demais do [catálogo](sources/registry.yaml) são candidatas e não aparecem nos dados.
+Quatro fontes alimentam os dados publicados. As demais do [catálogo](sources/registry.yaml) são candidatas e não aparecem nos dados.
 
 | `source_id` | Página | Alimenta | Última verificação | Revisão a cada |
 | --- | --- | --- | --- | ---: |
 | `campi_uem` | [uem.br/a-uem/campus](https://www.uem.br/a-uem/campus) | Câmpus | 2026-10-16 | 180 dias |
 | `centros_pld` | [pld.uem.br, centros de ensino](https://pld.uem.br/dvl/regulamentos/centros-de-ensino) | Centros e departamentos | 2026-10-16 | 180 dias |
 | `cursos_graduacao` | [pen.uem.br, cursos](https://www.pen.uem.br/site/public/cursos) | Cursos presenciais | 2026-10-22 | 180 dias |
+| `ru_uem` | [ru.uem.br](https://ru.uem.br/) | Restaurante Universitário | 2026-12-07 | 7 dias |
 
-A aprovação de publicação, com escopo, fontes e limitações, está em [`reviews/2026-11-20-publicacao/`](reviews/2026-11-20-publicacao/README.md). Ela é uma decisão de manutenção sobre este snapshot e não funciona como licença geral para reutilizar as páginas da UEM.
+A aprovação de publicação, com escopo, fontes e limitações, está em [`reviews/2026-11-20-publicacao/`](reviews/2026-11-20-publicacao/README.md). Ela é uma decisão de manutenção sobre este snapshot e não funciona como licença geral para reutilizar as páginas da UEM. A aprovação permanente do RU, que autoriza a atualização automática só do cardápio, está em [`reviews/ru-publicacao/`](reviews/ru-publicacao/README.md). A data de `ru_uem` avança a cada cardápio publicado pela rotina semanal.
 
 ### Limitações conhecidas
 
@@ -772,6 +902,10 @@ Estas lacunas são conhecidas e deliberadas. Antes de reportar uma ausência com
 | Turnos e habilitações não viram registros próprios. | Um curso com vários turnos continua sendo um único registro. |
 | A completude e a atualidade das listas de departamentos não foram verificadas. | Pode haver departamentos que ainda não estão na lista. |
 | Nomes de centros vêm em maiúsculas. | É a forma da fonte, preservada. |
+| O ano das datas do cardápio do RU é inferido. | A página mostra só `dd/mm`; `ano_inferido` é sempre `true`. |
+| A página do RU às vezes repete uma data em duas linhas. | As linhas repetidas vão para `dias_descartados`, e `dias` pode ter menos de cinco dias. |
+| Mudanças diárias do RU anunciadas no Instagram não são capturadas. | O cardápio reflete só a página `ru.uem.br`. |
+| Uma atualização de `data/ru/` só chega à API após reinício ou redeploy. | Sem deploy automático, a API pode servir o cardápio da semana anterior. |
 
 <br>
 
@@ -801,7 +935,9 @@ Os coletores nunca acessam a rede: eles leem uma cópia local do HTML. A captura
 5. Confere as referências: todo `campus_id`, `centro_sigla` e `departamento_sigla` preenchido precisa apontar para um registro existente, e o centro de um curso precisa ser o mesmo do departamento dele.
 6. Monta índices em memória para busca por `id` e por `sigla`.
 
-A validação é de tudo ou nada: ou os quatro arquivos passam juntos, ou nenhum registro é servido. Se algo falhar, a aplicação **continua de pé**, registra um aviso no log, `/v1/health` responde `503` com `status: unavailable` e as rotas de dados respondem `503` com `data_unavailable`. Isso evita que um arquivo corrompido faça a API servir meia verdade.
+O cardápio e as informações operacionais do RU (`data/ru/cardapio.json` e `data/ru/operacional.json`) são carregados à parte, cada um com o seu schema. Uma falha neles deixa só a rota correspondente em `503` e aparece no campo `ru` de `/v1/health`, sem derrubar o snapshot acadêmico.
+
+A validação do snapshot acadêmico é de tudo ou nada: ou os quatro arquivos passam juntos, ou nenhum registro é servido. Se algo falhar, a aplicação **continua de pé**, registra um aviso no log, `/v1/health` responde `503` com `status: unavailable` e as rotas de dados respondem `503` com `data_unavailable`. Isso evita que um arquivo corrompido faça a API servir meia verdade.
 
 O snapshot é lido apenas uma vez, na inicialização, e é imutável em memória. Para publicar dados novos, reinicie o serviço.
 
@@ -810,7 +946,7 @@ O snapshot é lido apenas uma vez, na inicialização, e é imutável em memóri
 ```text
 uemAPI/
 ├── app/
-│   ├── api/v1/            rotas: campi, centros, departamentos, cursos e health
+│   ├── api/v1/            rotas: campi, centros, departamentos, cursos, ru e health
 │   ├── collectors/        coletores que leem HTML salvo localmente
 │   ├── core/              configuração, tratamento de erros, normalização de texto
 │   ├── pipeline/          geração, comparação e gravação do snapshot
@@ -818,7 +954,7 @@ uemAPI/
 │   ├── schemas/           modelos Pydantic: o contrato público da API
 │   ├── services/          carga do snapshot, índices e paginação
 │   └── main.py            fábrica da aplicação FastAPI
-├── data/                  snapshot publicado: quatro arquivos JSON
+├── data/                  snapshot publicado: quatro arquivos JSON e ru/
 ├── docs/                  decisões de projeto e procedimentos
 ├── reviews/               lotes de revisão, com decisões, evidências e hashes
 ├── scripts/               geração e validação de dados, fontes e publicação
@@ -865,6 +1001,20 @@ A geração se recusa a continuar quando encontra:
 
 A escrita é atômica: o resultado passa pelo mesmo validador da API antes de qualquer arquivo ser trocado. Se algo falhar no meio, o snapshot anterior permanece intacto. Mais detalhes em [`docs/snapshot-generation.md`](docs/snapshot-generation.md).
 
+### Restaurante Universitário
+
+O RU tem um fluxo próprio, porque o cardápio muda toda semana:
+
+| Comando | O que faz |
+| --- | --- |
+| `python scripts/update_ru.py --html ... --consultado-em ...` | Prévia a partir de uma captura salva. Não grava nada. |
+| `python scripts/update_ru.py ... --target cardapio --write` | Grava só o cardápio. O operacional exige `--allow-operacional` e revisão manual. |
+| `python scripts/update_ru.py ... --check` | Falha se `data/ru/` diferir da captura. |
+| `python scripts/validate_ru.py --require` | Confere dados, prévias, decisões, aprovação e a fonte `ru_uem`. |
+| `python scripts/ru_weekly.py --html ... --consultado-em ...` | Rotina semanal: grava lote, cardápio, manifesto e `last_verified` quando o cardápio mudou. |
+
+O workflow [`ru-weekly.yml`](.github/workflows/ru-weekly.yml) roda essa rotina toda segunda e terça às 12:00 de Brasília, depois que a variável de repositório `RU_WEEKLY_ENABLED` é ligada. Também pode ser disparado à mão, como ensaio. As informações operacionais nunca são gravadas automaticamente: uma mudança nelas abre uma issue para revisão. O procedimento completo, incluindo a ativação e o hook de deploy opcional, está em [`docs/ru.md`](docs/ru.md).
+
 <br>
 
 ## Coletores e revisão
@@ -880,6 +1030,7 @@ Os coletores transformam HTML salvo em prévias JSON. Todos eles leem apenas arq
 | `app.collectors.cursos` | Lista de graduação da PEN | Extrai as entradas presenciais por câmpus. |
 | `app.collectors.curso_detalhes` | Página de detalhe de um curso | Extrai turno, habilitação e grau, e confere com o índice. |
 | `app.collectors.cursos_consolidados` | Índice e manifesto de detalhes | Mostra a cobertura: quais cursos têm detalhe aceito e quais faltam. |
+| `app.collectors.ru` | Página principal do RU | Extrai o cardápio da semana e as informações operacionais, inferindo o ano das datas. |
 
 Exemplo, usando as fixtures sintéticas do repositório:
 
@@ -915,6 +1066,10 @@ Cada lote em [`reviews/`](reviews) registra as capturas por hash, além das pré
 | [2026-10-17, cursos](reviews/2026-10-17-cursos/README.md) | 67 detalhes do índice presencial da PEN. |
 | [2026-10-22, pendências](reviews/2026-10-22-pendencias/README.md) | Resolução do DEM e de Engenharia Agrícola com fontes de apoio. |
 | [2026-11-20, publicação](reviews/2026-11-20-publicacao/README.md) | Aprovação do snapshot v0.1.0. |
+| [RU, publicação](reviews/ru-publicacao/README.md) | Aprovação permanente da atualização automática do cardápio do RU. |
+| [2026-12-07, RU](reviews/ru/2026-12-07/) | Primeira captura publicada do RU: cardápio de 07/12 a 11/12 e operacional revisado. |
+
+Os lotes seguintes do RU, em `reviews/ru/AAAA-MM-DD/`, são gerados pela rotina semanal.
 
 <br>
 
@@ -924,11 +1079,11 @@ A aplicação lê variáveis de ambiente com prefixo `UEM_API_` e, se existir, u
 
 | Variável | Padrão | Descrição |
 | --- | --- | --- |
-| `UEM_API_DATA_DIR` | `data` | Diretório com os quatro arquivos JSON do snapshot. |
+| `UEM_API_DATA_DIR` | `data` | Diretório com os quatro arquivos JSON do snapshot e a pasta `ru/`. |
 | `UEM_API_LOG_LEVEL` | `INFO` | Nível de log (`DEBUG`, `INFO`, `WARNING`...). |
 | `UEM_API_ENVIRONMENT` | `development` | Rótulo do ambiente. Hoje é só informativo e não altera o comportamento. |
 
-A versão (`0.1.0`) é fixa no código e não pode ser alterada por configuração.
+A versão (`0.2.0`) é fixa no código e não pode ser alterada por configuração.
 
 Para servir um snapshot de outro lugar:
 
@@ -946,7 +1101,7 @@ python -m ruff format --check .
 python -m pytest
 ```
 
-A suíte tem mais de 240 testes e cobre as rotas, cada coletor, o pipeline, o fluxo de revisão e os validadores. As fixtures em `tests/fixtures/` são sintéticas e não contêm dados pessoais.
+A suíte tem mais de 310 testes e cobre as rotas, cada coletor, o pipeline, o fluxo de revisão e os validadores. As fixtures em `tests/fixtures/` são sintéticas e não contêm dados pessoais.
 
 O workflow [`tests.yml`](.github/workflows/tests.yml) roda a cada push e pull request, nesta ordem:
 
@@ -957,9 +1112,11 @@ O workflow [`tests.yml`](.github/workflows/tests.yml) roda a cada push e pull re
 5. Conferência de que `data/` bate com a geração determinística (`update_data.py --check`).
 6. Validação da publicação (`validate_publication.py`).
 7. Construção da imagem Docker.
-8. Teste de fumaça do contêiner: sobe a imagem e exige que `/v1/health` responda `ready` com as contagens 7, 7, 49 e 67.
+8. Teste de fumaça do contêiner: sobe a imagem e exige que `/v1/health` responda `ready` com as contagens 7, 7, 49 e 67 e com o cardápio e o operacional do RU carregados.
 
 O passo 5 é o que impede alguém de editar `data/` à mão sem passar pelo fluxo de revisão: se o arquivo divergir da geração, o CI falha.
+
+O workflow [`ru-weekly.yml`](.github/workflows/ru-weekly.yml) é separado: ele captura a página do RU e, antes de enviar qualquer commit, roda o pytest, `validate_sources.py`, `validate_ru.py --require` e `update_ru.py --check`.
 
 <br>
 
@@ -970,7 +1127,7 @@ Vale saber antes de colocar a uemAPI no caminho crítico de alguma coisa.
 - **Não há instância pública documentada.** Para usar a API, rode-a localmente ou publique a imagem Docker no seu próprio ambiente.
 - **Não há autenticação, limite de requisições nem CORS.** A aplicação não implementa nenhum dos três. Para expô-la na internet, ponha um proxy reverso na frente. Sem CORS, um navegador em outra origem não consegue chamá-la diretamente; faça a chamada pelo seu servidor.
 - **A API é somente leitura.** Não há rotas de escrita.
-- **Os dados são um retrato de outubro de 2026.** Não há atualização automática. Mudanças na UEM só chegam ao snapshot por um novo ciclo de captura, revisão e geração.
+- **Os dados acadêmicos são um retrato de outubro de 2026.** Mudanças na UEM só chegam ao snapshot por um novo ciclo de captura, revisão e geração. Só o cardápio do RU tem atualização automática, e ela só chega à API depois de um reinício ou redeploy.
 - **Não há busca textual, ordenação configurável nem filtro parcial.**
 
 <br>
@@ -983,6 +1140,7 @@ Itens previstos, sem alterar automaticamente o snapshot publicado:
 2. Comprovar os vínculos entre cursos, centros e departamentos antes de preenchê-los. Isso destrava os filtros que hoje devolvem vazio.
 3. Revisar a completude e a atualidade das listas de departamentos.
 4. Rever as fontes dentro do intervalo de 180 dias e registrar novas decisões antes de substituir qualquer dado.
+5. Definir um alvo de deploy para que o cardápio semanal do RU chegue à API sem reinício manual.
 
 <br>
 

@@ -18,6 +18,7 @@ from app.schemas.ru import (
     Cardapio,
     Contatos,
     DiaCardapio,
+    DiaDescartado,
     DocumentacaoFornecedores,
     Endereco,
     EntregaFornecedores,
@@ -56,6 +57,9 @@ VOID_TAGS = frozenset(
     }
 )
 
+DUPLICATE_DATE_REASON = (
+    "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado."
+)
 DATE_LABEL = re.compile(r"^(?P<dia>\d{2})/(?P<mes>\d{2})$")
 TIME_RANGE = re.compile(r"^(?P<h1>\d{1,2})h(?P<m1>\d{2})\s+às\s+(?P<h2>\d{1,2})h(?P<m2>\d{2})$")
 PRICE = re.compile(r"^R\$\s*(?P<reais>\d{1,3}(?:\.\d{3})*|\d+),(?P<centos>\d{2})$")
@@ -324,9 +328,21 @@ def _parse_cardapio(root: _Node, fonte: Fonte, consultado_em: datetime) -> Carda
 
         opcoes.append((rotulo, _dishes(tradicional[0], rotulo), _dishes(vegetariano[0], rotulo)))
 
-    if len(set(rotulos)) != len(rotulos):
-        raise RuSourceError("datas duplicadas no cardápio")
-    datas = infer_dates(rotulos, consultado_em)
+    repetidos = {rotulo for rotulo in rotulos if rotulos.count(rotulo) > 1}
+    descartados = [
+        DiaDescartado(
+            rotulo_origem=rotulo,
+            motivo=DUPLICATE_DATE_REASON,
+            tradicional=tradicional,
+            vegetariano=vegetariano,
+        )
+        for rotulo, tradicional, vegetariano in opcoes
+        if rotulo in repetidos
+    ]
+    validos = [item for item in opcoes if item[0] not in repetidos]
+    if not validos:
+        raise RuSourceError("cardápio sem dias com data única")
+    datas = infer_dates([item[0] for item in validos], consultado_em)
     dias = [
         DiaCardapio(
             data=data,
@@ -335,7 +351,7 @@ def _parse_cardapio(root: _Node, fonte: Fonte, consultado_em: datetime) -> Carda
             tradicional=tradicional,
             vegetariano=vegetariano,
         )
-        for data, (rotulo, tradicional, vegetariano) in zip(datas, opcoes, strict=True)
+        for data, (rotulo, tradicional, vegetariano) in zip(datas, validos, strict=True)
     ]
     return Cardapio(
         fonte=fonte,
@@ -343,6 +359,7 @@ def _parse_cardapio(root: _Node, fonte: Fonte, consultado_em: datetime) -> Carda
         ano_inferido=True,
         aviso=_text(aviso_node),
         dias=dias,
+        dias_descartados=descartados,
     )
 
 
@@ -578,7 +595,7 @@ def build_preview(cardapio: Cardapio, operacional: Operacional, html_path: Path)
     return {
         "modo": "previa",
         "publicavel": False,
-        "entrada": str(html_path),
+        "entrada": html_path.name,
         "proveniencia": {
             "fonte_url": (
                 "O campo fonte.url aponta para a página principal do RU; "

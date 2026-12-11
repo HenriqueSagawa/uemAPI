@@ -1,0 +1,178 @@
+{
+  "fonte": {
+    "source_id": "ru_uem",
+    "url": "https://ru.uem.br/",
+    "consultado_em": "2026-12-07T13:06:53-03:00"
+  },
+  "horarios": {
+    "refeicoes": [
+      {
+        "id": "cafe-da-manha",
+        "rotulo": "Café da manhã",
+        "inicio": "06:40",
+        "fim": "07:40",
+        "texto_original": "06h40 às 07h40"
+      }
+    ],
+    "venda_tickets": [
+      {
+        "id": "almoco",
+        "rotulo": "Período do almoço",
+        "inicio": "10:50",
+        "fim": "13:00",
+        "texto_original": "10h50 às 13h00"
+      },
+      {
+        "id": "jantar",
+        "rotulo": "Período do jantar",
+        "inicio": "18:00",
+        "fim": "19:30",
+        "texto_original": "18h00 às 19h30"
+      }
+    ],
+    "almoxarifado": [
+      {
+        "id": "recebimento-mercadorias",
+        "rotulo": "Recebimento de mercadorias",
+        "inicio": "07:00",
+        "fim": "13:00",
+        "texto_original": "07h00 às 13h00"
+      },
+      {
+        "id": "tarde",
+        "rotulo": "Período da tarde",
+        "inicio": "14:00",
+        "fim": "16:00",
+        "texto_original": "14h00 às 16h00"
+      }
+    ],
+    "administrativo": [
+      {
+        "id": "manha",
+        "rotulo": "Período da manhã",
+        "inicio": "07:40",
+        "fim": "11:40",
+        "texto_original": "07h40 às 11h40"
+      },
+      {
+        "id": "tarde",
+        "rotulo": "Período da tarde",
+        "inicio": "13:30",
+        "fim": "17:30",
+        "texto_original": "13h30 às 17h30"
+      }
+    ]
+  },
+  "precos": [
+    {
+      "id": "alunos",
+      "categoria": "Alunos",
+      "descricao": null,
+      "valor_centavos": 390,
+      "moeda": "BRL",
+      "texto_original": "R$ 3,90"
+    },
+    {
+      "id": "servidores-ate-3-salarios",
+      "categoria": "Servidores",
+      "descricao": "Renda de até 3 salários mínimos",
+      "valor_centavos": 500,
+      "moeda": "BRL",
+      "texto_original": "R$ 5,00"
+    },
+    {
+      "id": "servidores-acima-de-3-salarios",
+      "categoria": "Servidores",
+      "descricao": "Renda acima de 3 salários mínimos",
+      "valor_centavos": 1000,
+      "moeda": "BRL",
+      "texto_original": "R$ 10,00"
+    },
+    {
+      "id": "comunidade-externa",
+      "categoria": "Comunidade Externa",
+      "descricao": null,
+      "valor_centavos": 1900,
+      "moeda": "BRL",
+      "texto_original": "R$ 19,00"
+    },
+    {
+      "id": "cafe-da-manha",
+      "categoria": "Café da Manhã",
+      "descricao": "Exclusivo para alunos e servidores",
+      "valor_centavos": 200,
+      "moeda": "BRL",
+      "texto_original": "R$ 2,00"
+    }
+  ],
+  "pagamento": {
+    "formas": [
+      "debito",
+      "credito",
+      "pix",
+      "dinheiro"
+    ],
+    "aviso": "Valores e formas de pagamento podem ser atualizados."
+  },
+  "identificacao": {
+    "exigencias": [
+      {
+        "publico": "alunos",
+        "documento": "R.A."
+      },
+      {
+        "publico": "servidores",
+        "documento": "carteira funcional"
+      }
+    ],
+    "alternativa": "Na ausência desses documentos, apresentar documento recente que comprove vínculo com a UEM, acompanhado de documento oficial com foto."
+  },
+  "fornecedores": {
+    "entrega": {
+      "horarios": [
+        {
+          "id": "manha",
+          "rotulo": "Período da manhã",
+          "inicio": "07:00",
+          "fim": "13:00",
+          "texto_original": "07h00 às 13h00"
+        },
+        {
+          "id": "tarde",
+          "rotulo": "Período da tarde",
+          "inicio": "14:00",
+          "fim": "17:00",
+          "texto_original": "14h00 às 17h00"
+        }
+      ],
+      "observacao": "Os produtos deverão atender às características especificadas na Ordem de Fornecimento. Caso contrário, não serão recebidos."
+    },
+    "documentacao": {
+      "alerta": "As notas fiscais deverão estar acompanhadas das Certidões Negativas de Débitos Federal, Estadual, Municipal, Trabalhista e FGTS, ou do CRF emitido pelo GMS, conforme a Portaria nº 323/2016-GRE.",
+      "paragrafos": [
+        "§ 1º Caberá aos fornecedores o envio da nota fiscal devidamente acompanhada pelas certidões negativas e trabalhistas em plena validade, conforme especificado nas Ordens de Fornecimento.",
+        "§ 2º Caso o fornecedor já esteja cadastrado no sistema GMS — Gestão de Materiais e Serviços do Estado do Paraná, o envio do Certificado de Regularidade Fiscal — CRF, em plena validade, suprirá todas as demais certidões."
+      ]
+    },
+    "pagamento": {
+      "texto": "Importante: o pagamento será realizado somente mediante depósito bancário em conta corrente vinculada ao mesmo CNPJ constante na Nota Fiscal, conforme a Ordem de Fornecimento.",
+      "consulta_url": null
+    }
+  },
+  "endereco": {
+    "texto": "Restaurante Universitário da UEM\nAvenida Colombo, nº 5.790\nCampus Universitário — Bloco P01\nCEP: 87020-900 — Maringá/PR\nTelefone:\n(44) 3011-4379",
+    "cep": "87020-900",
+    "cidade": "Maringá",
+    "uf": "PR",
+    "telefone": "(44) 3011-4379"
+  },
+  "contatos": {
+    "emails": [
+      "sec-ru@uem.br",
+      "compras-ru@uem.br"
+    ],
+    "telefones": [
+      "(44) 3011-4379"
+    ]
+  }
+}
