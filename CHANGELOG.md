@@ -7,13 +7,49 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
 ### Adicionado
 
-- Licença MIT.
-- Guia de contribuição, código de conduta, política de segurança e suporte.
-- Modelos de issue para bugs, correções de dados e funcionalidades.
-- Modelo de pull request e arquivo de mantenedores (CODEOWNERS).
-- Este changelog.
+- Restaurante Universitário em `/v1/ru` (cardápio e informações operacionais) e
+  `/v1/ru/cardapio` (somente o cardápio), com schemas estritos, proveniência e
+  resposta `503 data_unavailable` quando o cardápio não está carregado.
+- Campo aditivo `ru` em `/v1/health`, com o estado do cardápio e do operacional.
+- Coletor `app.collectors.ru` para a página principal `https://ru.uem.br/`, com
+  inferência do ano das datas, preços em centavos, horários em `HH:MM` e descarte
+  de contatos pessoais.
+- Campo `dias_descartados` no cardápio para linhas com data repetida na fonte,
+  que não podem ser atribuídas a um dia.
+- Pipeline do RU: `scripts/update_ru.py` (prévia, `--check`, `--write` e lotes de
+  revisão) e `scripts/validate_ru.py` (vínculo entre dado, prévia, decisão,
+  aprovação e fonte).
+- Workflow `ru-weekly` e `scripts/ru_weekly.py`: atualização semanal automática
+  do cardápio, com ensaio via `workflow_dispatch`, agendamento ligado pela
+  variável `RU_WEEKLY_ENABLED`, issue para mudanças no operacional e hook de
+  deploy opcional (`RU_DEPLOY_HOOK_URL`).
+- Teste de fumaça do contêiner passa a exigir o RU carregado em `/v1/health`.
+- Licença MIT, guia de contribuição, código de conduta, política de segurança,
+  suporte, modelos de issue e de pull request, CODEOWNERS e este changelog.
+
+### Dados
+
+- Primeira captura real do RU publicada em `data/ru/`: cardápio de 07/12 a
+  11/12/2026, com as duas linhas rotuladas 09/12 descartadas por data repetida
+  na fonte, e informações operacionais revisadas manualmente.
+- Fonte `ru_uem` aprovada, com reutilização verificada para os campos publicados
+  e revisão a cada 7 dias.
+- Aprovação permanente da atualização automática do cardápio em
+  `reviews/ru-publicacao/`, válida até 07/12/2027. Horários, preços, pagamento,
+  identificação, fornecedores, endereço e contatos continuam exigindo revisão
+  manual.
+- O snapshot acadêmico (câmpus, centros, departamentos e cursos) não mudou.
+
+### Limitações conhecidas
+
+- O ano das datas do cardápio é inferido; a fonte não informa a data de
+  publicação.
+- Mudanças diárias divulgadas no Instagram não são capturadas.
+- Uma atualização de `data/ru/` só chega ao endpoint após reinício ou redeploy.
 
 ## [0.1.0] - 2026-11-20
 
@@ -51,5 +87,6 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Três cursos com `grau` nulo e valores de grau não normalizados.
 - Completude e atualidade das listas de departamentos não verificadas.
 
-[Unreleased]: https://github.com/HenriqueSagawa/uemAPI/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/HenriqueSagawa/uemAPI/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/HenriqueSagawa/uemAPI/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/HenriqueSagawa/uemAPI/releases/tag/v0.1.0

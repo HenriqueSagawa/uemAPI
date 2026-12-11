@@ -1,0 +1,11 @@
+{
+  "versao": 1,
+  "cardapio": {
+    "previa": "ru/AAAA-MM-DD/previa.json",
+    "decisao": "ru/AAAA-MM-DD/decisao-cardapio.json"
+  },
+  "operacional": {
+    "previa": "ru/AAAA-MM-DD/previa.json",
+    "decisao": "ru/AAAA-MM-DD/decisao-operacional.json"
+  }
+}
