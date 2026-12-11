@@ -64,7 +64,7 @@ body:
     attributes:
       label: Versão ou commit
       description: Informe a versão, tag ou commit, se souber.
-      placeholder: v0.1.0, 301fbc4, main...
+      placeholder: v0.2.0, 301fbc4, main...
 
   - type: textarea
     id: logs
