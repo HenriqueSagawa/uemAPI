@@ -149,15 +149,21 @@ def test_decisions_after_the_approval_remain_covered(ru_workspace):
 
 
 def test_committed_ru_snapshot_is_publicable():
+    # O cardápio muda toda semana pela rotina ru-weekly: o teste usa a data da
+    # própria captura publicada em vez de fixar uma semana.
+    cardapio = json.loads((ROOT / "data" / "ru" / "cardapio.json").read_text(encoding="utf-8"))
+    captured_on = date.fromisoformat(cardapio["fonte"]["consultado_em"][:10])
+
     report = validate_ru_script.validate_ru(
         ROOT / "data",
         ROOT / "reviews" / "ru-inputs.json",
         ROOT / "reviews" / "ru-publicacao" / "aprovacao.json",
         ROOT / "sources" / "registry.yaml",
-        today=date(2026, 12, 7),
+        today=captured_on,
     )
 
-    assert report["cardapio"]["dias"] == 3
+    assert report["cardapio"]["dias"] == len(cardapio["dias"]) >= 1
+    assert report["cardapio"]["decisao"] == "aprovado"
     assert report["operacional"]["decisao"] == "aprovado"
 
 
