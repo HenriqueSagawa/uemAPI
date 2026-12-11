@@ -2,7 +2,7 @@
   "fonte": {
     "source_id": "ru_uem",
     "url": "https://ru.uem.br/",
-    "consultado_em": "2026-12-07T13:06:53-03:00"
+    "consultado_em": "2026-12-11T14:49:48-03:00"
   },
   "periodo": {
     "inicio": "2026-12-07",
@@ -38,25 +38,11 @@
       ]
     },
     {
-      "data": "2026-12-11",
-      "dia_semana": "sexta-feira",
-      "rotulo_origem": "11/12",
-      "tradicional": [
-        "Iscas de Carne Acebolada",
-        "Repolho Refogado"
-      ],
-      "vegetariano": [
-        "Lentilha com Cebola Caramelada",
-        "Repolho Refogado"
-      ]
-    }
-  ],
-  "dias_descartados": [
-    {
+      "data": "2026-12-09",
+      "dia_semana": "quarta-feira",
       "rotulo_origem": "09/12",
-      "motivo": "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado.",
       "tradicional": [
-        "Pernil Assado",
+        "Carne Moída",
         "Purê de Batata"
       ],
       "vegetariano": [
@@ -65,16 +51,31 @@
       ]
     },
     {
-      "rotulo_origem": "09/12",
-      "motivo": "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado.",
+      "data": "2026-12-10",
+      "dia_semana": "quinta-feira",
+      "rotulo_origem": "10/12",
       "tradicional": [
         "Bife",
-        "Legumes"
+        "Chuchu Refogado"
       ],
       "vegetariano": [
         "PTS Crocante",
-        "Legumes"
+        "Chuchu Refogado"
+      ]
+    },
+    {
+      "data": "2026-12-11",
+      "dia_semana": "sexta-feira",
+      "rotulo_origem": "11/12",
+      "tradicional": [
+        "Peixe ao Forno",
+        "Repolho Refogado"
+      ],
+      "vegetariano": [
+        "Lentilha",
+        "Repolho Refogado"
       ]
     }
-  ]
+  ],
+  "dias_descartados": []
 }
