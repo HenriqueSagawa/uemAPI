@@ -10,4 +10,4 @@ class Settings(BaseSettings):
     environment: str = "development"
     data_dir: Path = Path("data")
     log_level: str = "INFO"
-    version: str = Field(default="0.1.0", frozen=True)
+    version: str = Field(default="0.2.0", frozen=True)

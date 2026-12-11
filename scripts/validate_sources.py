@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import yaml  # noqa: E402
 
 SOURCE_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
-DATASETS = frozenset({"campi", "centros", "departamentos", "cursos"})
+DATASETS = frozenset({"campi", "centros", "departamentos", "cursos", "ru"})
 TYPES = frozenset({"html", "pdf", "json", "csv"})
 ACCESS = frozenset({"public", "restricted"})
 ROLES = frozenset({"primary", "secondary", "validation"})

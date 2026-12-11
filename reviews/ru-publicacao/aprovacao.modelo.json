@@ -1,0 +1,23 @@
+{
+  "versao": 1,
+  "publicacao": "nome-da-publicacao",
+  "aprovado_por": "quem-aprovou",
+  "data_aprovacao": "AAAA-MM-DD",
+  "escopo": "Descreva o que a aprovação autoriza e o que continua fora do escopo.",
+  "campos_auto_atualizaveis": [
+    "cardapio"
+  ],
+  "campos_com_revisao_manual": [
+    "horarios",
+    "precos",
+    "pagamento",
+    "identificacao",
+    "fornecedores",
+    "endereco",
+    "contatos"
+  ],
+  "revisar_em": "AAAA-MM-DD",
+  "limitacoes": [
+    "Liste as limitações conhecidas do dado publicado."
+  ]
+}

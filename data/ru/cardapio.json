@@ -1,0 +1,80 @@
+{
+  "fonte": {
+    "source_id": "ru_uem",
+    "url": "https://ru.uem.br/",
+    "consultado_em": "2026-12-07T13:06:53-03:00"
+  },
+  "periodo": {
+    "inicio": "2026-12-07",
+    "fim": "2026-12-11"
+  },
+  "ano_inferido": true,
+  "aviso": "ATENÇÃO: O cardápio semanal está sujeito a alterações, sem aviso prévio, por motivos operacionais e de abastecimento.",
+  "dias": [
+    {
+      "data": "2026-12-07",
+      "dia_semana": "segunda-feira",
+      "rotulo_origem": "07/12",
+      "tradicional": [
+        "Estrogonofe de Carne / Estrogonofe de Frango",
+        "Espaguete ao Alho e Óleo"
+      ],
+      "vegetariano": [
+        "Estrogonofe Vegetariano / PTS (vegano)",
+        "Espaguete ao Alho e Óleo"
+      ]
+    },
+    {
+      "data": "2026-12-08",
+      "dia_semana": "terça-feira",
+      "rotulo_origem": "08/12",
+      "tradicional": [
+        "Linguiça Toscana",
+        "Mandioca Cozida"
+      ],
+      "vegetariano": [
+        "Lentilha com Trigo",
+        "Mandioca Cozida"
+      ]
+    },
+    {
+      "data": "2026-12-11",
+      "dia_semana": "sexta-feira",
+      "rotulo_origem": "11/12",
+      "tradicional": [
+        "Iscas de Carne Acebolada",
+        "Repolho Refogado"
+      ],
+      "vegetariano": [
+        "Lentilha com Cebola Caramelada",
+        "Repolho Refogado"
+      ]
+    }
+  ],
+  "dias_descartados": [
+    {
+      "rotulo_origem": "09/12",
+      "motivo": "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado.",
+      "tradicional": [
+        "Pernil Assado",
+        "Purê de Batata"
+      ],
+      "vegetariano": [
+        "PTS ao Molho Vermelho",
+        "Purê de Batata"
+      ]
+    },
+    {
+      "rotulo_origem": "09/12",
+      "motivo": "A fonte publica a mesma data em mais de uma linha; o dia real não pode ser comprovado.",
+      "tradicional": [
+        "Bife",
+        "Legumes"
+      ],
+      "vegetariano": [
+        "PTS Crocante",
+        "Legumes"
+      ]
+    }
+  ]
+}

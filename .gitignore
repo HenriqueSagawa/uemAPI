@@ -11,3 +11,4 @@ build/
 
 # Capturas institucionais brutas usadas nas revisões locais.
 reviews/*/capturas/
+reviews/ru/*/capturas/

@@ -3,10 +3,15 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.v1 import campi, centros, cursos, departamentos, health
+from app.api.v1 import campi, centros, cursos, departamentos, health, ru
 from app.core.config import Settings
 from app.core.errors import register_error_handlers
 from app.services.repository import DatasetError, load_snapshot
+from app.services.ru_repository import (
+    RuDataError,
+    load_ru_cardapio,
+    load_ru_operacional,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +27,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         except DatasetError as exc:
             logger.warning("Snapshot aprovado indisponível: %s", exc)
             application.state.snapshot = None
+
+        try:
+            application.state.ru_cardapio = load_ru_cardapio(settings.data_dir)
+        except RuDataError as exc:
+            logger.warning("Cardápio do RU indisponível: %s", exc)
+            application.state.ru_cardapio = None
+
+        try:
+            application.state.ru_operacional = load_ru_operacional(settings.data_dir)
+        except RuDataError as exc:
+            logger.warning("Informações operacionais do RU indisponíveis: %s", exc)
+            application.state.ru_operacional = None
         yield
 
     application = FastAPI(
@@ -32,12 +49,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.state.settings = settings
     application.state.snapshot = None
+    application.state.ru_cardapio = None
+    application.state.ru_operacional = None
     register_error_handlers(application)
     for router in (
         campi.router,
         centros.router,
         departamentos.router,
         cursos.router,
+        ru.router,
         health.router,
     ):
         application.include_router(router, prefix="/v1")
