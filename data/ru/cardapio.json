@@ -2,78 +2,78 @@
   "fonte": {
     "source_id": "ru_uem",
     "url": "https://ru.uem.br/",
-    "consultado_em": "2026-12-11T14:49:48-03:00"
+    "consultado_em": "2026-12-15T08:51:14-03:00"
   },
   "periodo": {
-    "inicio": "2026-12-07",
-    "fim": "2026-12-11"
+    "inicio": "2026-12-14",
+    "fim": "2026-12-18"
   },
   "ano_inferido": true,
   "aviso": "ATENÇÃO: O cardápio semanal está sujeito a alterações, sem aviso prévio, por motivos operacionais e de abastecimento.",
   "dias": [
     {
-      "data": "2026-12-07",
+      "data": "2026-12-14",
       "dia_semana": "segunda-feira",
-      "rotulo_origem": "07/12",
+      "rotulo_origem": "14/12",
       "tradicional": [
-        "Estrogonofe de Carne / Estrogonofe de Frango",
-        "Espaguete ao Alho e Óleo"
+        "Filé de Frango ao Molho Shoyu",
+        "Farofa com Carne Moída"
       ],
       "vegetariano": [
-        "Estrogonofe Vegetariano / PTS (vegano)",
-        "Espaguete ao Alho e Óleo"
+        "Lentilha ao Molho Shoyu",
+        "Farofa Crocante de Soja"
       ]
     },
     {
-      "data": "2026-12-08",
+      "data": "2026-12-15",
       "dia_semana": "terça-feira",
-      "rotulo_origem": "08/12",
+      "rotulo_origem": "15/12",
       "tradicional": [
-        "Linguiça Toscana",
-        "Mandioca Cozida"
-      ],
-      "vegetariano": [
-        "Lentilha com Trigo",
-        "Mandioca Cozida"
-      ]
-    },
-    {
-      "data": "2026-12-09",
-      "dia_semana": "quarta-feira",
-      "rotulo_origem": "09/12",
-      "tradicional": [
-        "Carne Moída",
-        "Purê de Batata"
+        "Bisteca Suína Assada",
+        "Macarrão à Bolonhesa"
       ],
       "vegetariano": [
         "PTS ao Molho Vermelho",
-        "Purê de Batata"
+        "Macarrão ao Alho e Óleo"
       ]
     },
     {
-      "data": "2026-12-10",
-      "dia_semana": "quinta-feira",
-      "rotulo_origem": "10/12",
+      "data": "2026-12-16",
+      "dia_semana": "quarta-feira",
+      "rotulo_origem": "16/12",
       "tradicional": [
-        "Bife",
-        "Chuchu Refogado"
+        "Almôndegas ao Molho Vermelho",
+        "Batata Doce"
+      ],
+      "vegetariano": [
+        "Lentilha com Trigo",
+        "Batata Doce"
+      ]
+    },
+    {
+      "data": "2026-12-17",
+      "dia_semana": "quinta-feira",
+      "rotulo_origem": "17/12",
+      "tradicional": [
+        "Filé de Tilápia ao Forno",
+        "Legumes na Manteiga"
       ],
       "vegetariano": [
         "PTS Crocante",
-        "Chuchu Refogado"
+        "Legumes na Manteiga"
       ]
     },
     {
-      "data": "2026-12-11",
+      "data": "2026-12-18",
       "dia_semana": "sexta-feira",
-      "rotulo_origem": "11/12",
+      "rotulo_origem": "18/12",
       "tradicional": [
-        "Peixe ao Forno",
-        "Repolho Refogado"
+        "Iscas de Carne",
+        "Mandioca Cozida"
       ],
       "vegetariano": [
-        "Lentilha",
-        "Repolho Refogado"
+        "Creme de Lentilha com PTS Crocante",
+        "Mandioca Cozida"
       ]
     }
   ],
