@@ -13,6 +13,12 @@ DETAIL_ERRORS = {
     503: {"model": ErrorResponse},
 }
 
+DAY_ERRORS = {
+    404: {"model": ErrorResponse},
+    500: {"model": ErrorResponse},
+    503: {"model": ErrorResponse},
+}
+
 SINGLETON_ERRORS = {
     500: {"model": ErrorResponse},
     503: {"model": ErrorResponse},

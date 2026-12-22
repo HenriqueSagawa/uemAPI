@@ -74,6 +74,14 @@ class Cardapio(StrictModel):
         return self
 
 
+class CardapioDoDia(DiaCardapio):
+    """Um único dia do cardápio semanal, com a proveniência e o aviso da semana."""
+
+    ano_inferido: bool
+    aviso: str = Field(min_length=1)
+    fonte: Fonte
+
+
 class Horario(StrictModel):
     id: str = Field(pattern=_ID)
     rotulo: str = Field(min_length=1)
