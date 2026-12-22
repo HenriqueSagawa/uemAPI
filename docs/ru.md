@@ -234,11 +234,18 @@ própria rotina roda as verificações antes do envio.
 
 ### Deploy
 
-O repositório não define um alvo de deploy; há apenas o `Dockerfile`. Como o
-endpoint lê `data/ru/` só ao iniciar, a rotina aceita um hook genérico: cadastre
-em **Secrets** a URL `RU_DEPLOY_HOOK_URL` (por exemplo, o deploy hook do Render,
-Railway ou Coolify) e ela recebe um `POST` após cada envio bem-sucedido. Sem o
-segredo, o passo é ignorado.
+A API pública, <https://uem-api.vercel.app>, roda na Vercel. Cada push na `main`
+gera um deploy de produção, inclusive os commits que esta rotina envia com o
+`GITHUB_TOKEN`. Como o endpoint lê `data/ru/` só ao iniciar, é esse deploy que
+põe o cardápio novo no ar; não é preciso configurar nada no workflow.
+
+Para conferir, compare `periodo` em
+<https://uem-api.vercel.app/v1/ru/cardapio> com `data/ru/cardapio.json`.
+
+O segredo `RU_DEPLOY_HOOK_URL` só é necessário para quem hospeda a API em outro
+serviço sem deploy automático (Render, Railway ou Coolify, por exemplo). Quando
+ele existe, recebe um `POST` após cada envio bem-sucedido; sem ele, o passo é
+ignorado.
 
 ## Limitações
 
@@ -252,4 +259,4 @@ segredo, o passo é ignorado.
   documentação fiscal e pagamento.
 - Contatos pessoais não fazem parte do escopo.
 - A atualização do arquivo só chega ao endpoint após reinício ou redeploy;
-  a automação chama o hook de deploy quando ele está configurado.
+  na Vercel, isso acontece a cada push na `main`.

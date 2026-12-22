@@ -44,12 +44,13 @@
 9. [Gerando e verificando o snapshot](#gerando-e-verificando-o-snapshot)
 10. [Coletores e revisão](#coletores-e-revisão)
 11. [Configuração](#configuração)
-12. [Qualidade e integração contínua](#qualidade-e-integração-contínua)
-13. [Limites atuais](#limites-atuais)
-14. [Próximas etapas](#próximas-etapas)
-15. [Contribuir](#contribuir)
-16. [Licença](#licença)
-17. [Autores](#autores)
+12. [Publicação](#publicação)
+13. [Qualidade e integração contínua](#qualidade-e-integração-contínua)
+14. [Limites atuais](#limites-atuais)
+15. [Próximas etapas](#próximas-etapas)
+16. [Contribuir](#contribuir)
+17. [Licença](#licença)
+18. [Autores](#autores)
 
 <br>
 
@@ -79,6 +80,23 @@ A captura mais recente do snapshot acadêmico é de `2026-10-22T17:58:32Z`; a pr
 <br>
 
 ## Início rápido
+
+### Instância pública
+
+A API está publicada em <https://uem-api.vercel.app>, sem cadastro nem chave:
+
+```bash
+curl https://uem-api.vercel.app/v1/health
+```
+
+A documentação interativa fica em [`/docs`](https://uem-api.vercel.app/docs). Páginas web de qualquer domínio podem chamar a API direto do navegador:
+
+```js
+const resposta = await fetch("https://uem-api.vercel.app/v1/campi");
+const { data } = await resposta.json();
+```
+
+Os exemplos deste README usam `http://127.0.0.1:8000`; para usar a instância pública, troque pelo endereço acima. Veja também [Publicação](#publicação).
 
 ### Com Python
 
@@ -222,6 +240,7 @@ console.log(`${meta.total} cursos`, data.map((curso) => curso.nome));
 | --- | --- |
 | **Prefixo** | Todas as rotas de dados ficam sob `/v1`. A documentação OpenAPI fica na raiz: `/docs`, `/redoc` e `/openapi.json`. |
 | **Métodos** | Somente `GET`. A API é de leitura. |
+| **CORS** | Liberado para qualquer origem, só com `GET` e sem credenciais. Páginas web podem chamar a API direto do navegador, sem servidor intermediário. |
 | **Formato** | JSON em UTF-8. Datas em ISO 8601, sempre com fuso horário. |
 | **Paginação** | `page` (a partir de 1) e `page_size` (padrão 50, máximo 100). Listas devolvem `{ "data": [...], "meta": {...} }`. |
 | **Ordenação** | Fixa: por `nome` (sem diferenciar maiúsculas de minúsculas) e, em caso de empate, por `id`. Não há parâmetro de ordenação. |
@@ -950,7 +969,7 @@ Estas lacunas são conhecidas e deliberadas. Antes de reportar uma ausência com
 | O ano das datas do cardápio do RU é inferido. | A página mostra só `dd/mm`; `ano_inferido` é sempre `true`. |
 | A página do RU às vezes repete uma data em duas linhas. | As linhas repetidas vão para `dias_descartados`, e `dias` pode ter menos de cinco dias. |
 | Mudanças diárias do RU anunciadas no Instagram não são capturadas. | O cardápio reflete só a página `ru.uem.br`. |
-| Uma atualização de `data/ru/` só chega à API após reinício ou redeploy. | Sem deploy automático, a API pode servir o cardápio da semana anterior, e `/v1/ru/hoje` responde `404`. |
+| Uma atualização de `data/ru/` só chega à API após reinício ou redeploy. | Na Vercel, o push na `main` já gera o redeploy. Em instalação própria sem deploy automático, a API pode servir o cardápio da semana anterior, e `/v1/ru/hoje` responde `404`. |
 
 <br>
 
@@ -1139,6 +1158,16 @@ UEM_API_DATA_DIR=/caminho/para/dados python -m uvicorn app.main:app
 
 <br>
 
+## Publicação
+
+A instância pública roda na Vercel, ligada a este repositório. Cada push na `main` gera um deploy de produção em <https://uem-api.vercel.app>, inclusive os commits que a rotina semanal do RU envia. O deploy é da Vercel e não espera o resultado do workflow `tests`.
+
+O repositório não tem `vercel.json`: a configuração do projeto fica no painel da Vercel. O `Dockerfile` serve para rodar a API em outro ambiente e é testado no CI. Os deploys aparecem em [Deployments](https://github.com/HenriqueSagawa/uemAPI/deployments), no GitHub.
+
+Para conferir o que está no ar, consulte `/v1/health` (versão e contagens) e `/v1/ru/cardapio` (`periodo` do cardápio).
+
+<br>
+
 ## Qualidade e integração contínua
 
 ```bash
@@ -1170,10 +1199,10 @@ O workflow [`ru-weekly.yml`](.github/workflows/ru-weekly.yml) é separado: ele c
 
 Vale saber antes de colocar a uemAPI no caminho crítico de alguma coisa.
 
-- **Não há instância pública documentada.** Para usar a API, rode-a localmente ou publique a imagem Docker no seu próprio ambiente.
-- **Não há autenticação, limite de requisições nem CORS.** A aplicação não implementa nenhum dos três. Para expô-la na internet, ponha um proxy reverso na frente. Sem CORS, um navegador em outra origem não consegue chamá-la diretamente; faça a chamada pelo seu servidor.
+- **A instância pública não tem garantia de disponibilidade.** Ela é mantida pela comunidade em <https://uem-api.vercel.app>. Se o seu uso depende dela, rode a sua própria cópia, com Python ou com a imagem Docker.
+- **Não há autenticação nem limite de requisições.** A aplicação não implementa nenhum dos dois. Se for expor sua própria instância na internet, ponha um proxy reverso na frente.
 - **A API é somente leitura.** Não há rotas de escrita.
-- **Os dados acadêmicos são um retrato de outubro de 2026.** Mudanças na UEM só chegam ao snapshot por um novo ciclo de captura, revisão e geração. Só o cardápio do RU tem atualização automática, e ela só chega à API depois de um reinício ou redeploy.
+- **Os dados acadêmicos são um retrato de outubro de 2026.** Mudanças na UEM só chegam ao snapshot por um novo ciclo de captura, revisão e geração. Só o cardápio do RU tem atualização automática, e ela só chega à API depois de um reinício ou redeploy, que a Vercel faz a cada push na `main`.
 - **Não há busca textual, ordenação configurável nem filtro parcial.**
 
 <br>
@@ -1186,7 +1215,6 @@ Itens previstos, sem alterar automaticamente o snapshot publicado:
 2. Comprovar o departamento de cada curso e o câmpus de cada departamento antes de preenchê-los.
 3. Revisar a completude e a atualidade das listas de departamentos.
 4. Rever as fontes dentro do intervalo de 180 dias e registrar novas decisões antes de substituir qualquer dado.
-5. Definir um alvo de deploy para que o cardápio semanal do RU chegue à API sem reinício manual.
 
 <br>
 

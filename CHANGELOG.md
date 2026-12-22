@@ -16,6 +16,14 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   a devolver resultados.
 - Chave `vinculos_centros` no manifesto do snapshot. A geração recusa vínculo sem
   evidência, com ID divergente ou com centro inexistente.
+- CORS liberado para qualquer origem, só com `GET` e sem credenciais: páginas web
+  podem chamar a API direto do navegador, e as respostas de erro também são
+  legíveis.
+
+### Documentação
+
+- Instância pública <https://uem-api.vercel.app> e deploy automático na Vercel a
+  cada push na `main` documentados no README e em `docs/ru.md`.
 
 ## [0.2.0] - 2026-12-11
 
