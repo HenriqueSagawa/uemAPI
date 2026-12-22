@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from app.pipeline import (
     DATASETS,
@@ -67,7 +68,6 @@ def test_projects_academic_blocks_without_inference(built):
     assert agricola["grau"] == "Engenheiro Agrícola"
     assert agricola["modalidade"] == "presencial"
     assert agricola["campus_id"] == "car"
-    assert agricola["centro_sigla"] is None
     assert agricola["departamento_sigla"] is None
     assert "informacoes_academicas" not in agricola
     ausentes = {item["id"] for item in built.report["grau_nao_inferido"]}
@@ -134,6 +134,74 @@ def test_manifest_requires_course_id_mapping(tmp_path):
     del raw["ids_cursos"]
     with pytest.raises(SnapshotError, match="sem mapeamento"):
         build_snapshot(_write_manifest(tmp_path, raw))
+
+
+def _vinculos() -> dict:
+    path = ROOT / "reviews" / "2026-12-22-vinculos-centros" / "vinculos.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _manifest_with_vinculos(tmp_path: Path, vinculos: dict) -> Path:
+    path = tmp_path / "vinculos.json"
+    path.write_text(json.dumps(vinculos, ensure_ascii=False), encoding="utf-8")
+    raw = _manifest(tmp_path)
+    raw["vinculos_centros"] = str(path)
+    return _write_manifest(tmp_path, raw)
+
+
+def test_links_courses_to_centers_from_recorded_evidence(built):
+    esperado = {item["id"]: item["centro_sigla"] for item in _vinculos()["cursos"]}
+    publicado = {item["id"]: item["centro_sigla"] for item in built.datasets["cursos"]}
+    assert publicado == esperado
+    assert built.report["cursos_sem_centro"] == []
+    assert built.report["vinculos_centros_nao_utilizados"] == []
+    assert publicado["sede-ciencia-da-computacao"] == "CTC"
+    assert publicado["cau-agronomia"] == "CCA"
+
+
+def test_every_evidence_source_is_cataloged_and_captured():
+    lote = ROOT / "reviews" / "2026-12-22-vinculos-centros"
+    capturas = json.loads((lote / "capturas.json").read_text(encoding="utf-8"))["capturas"]
+    urls = {item["url"] for item in capturas}
+    catalogo = yaml.safe_load((ROOT / "sources" / "registry.yaml").read_text(encoding="utf-8"))
+    for curso in _vinculos()["cursos"]:
+        for evidencia in curso["evidencias"]:
+            assert evidencia["url"] in urls
+            assert evidencia["source_id"] in catalogo["sources"]
+
+
+def test_course_without_recorded_link_stays_null(tmp_path):
+    vinculos = _vinculos()
+    removido = vinculos["cursos"].pop(0)["id"]
+    built = build_snapshot(_manifest_with_vinculos(tmp_path, vinculos))
+    curso = next(item for item in built.datasets["cursos"] if item["id"] == removido)
+    assert curso["centro_sigla"] is None
+    assert built.report["cursos_sem_centro"] == [removido]
+
+
+def test_manifest_without_links_leaves_all_centers_null(tmp_path):
+    raw = _manifest(tmp_path)
+    del raw["vinculos_centros"]
+    built = build_snapshot(_write_manifest(tmp_path, raw))
+    assert len(built.report["cursos_sem_centro"]) == 67
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda items: items[0].update(evidencias=[]), "sem evidência"),
+        (lambda items: items[0]["evidencias"][0].update(trecho=" "), "evidência inválida"),
+        (lambda items: items.append(items[0]), "curso repetido"),
+        (lambda items: items[0].update(id="outro-curso"), "ID divergente"),
+        (lambda items: items[0].update(centro_sigla="XYZ"), "centro inexistente"),
+        (lambda items: items[0].update(centro_sigla=None), "campo vazio"),
+    ],
+)
+def test_rejects_unproven_or_inconsistent_links(tmp_path, change, message):
+    vinculos = _vinculos()
+    change(vinculos["cursos"])
+    with pytest.raises(SnapshotError, match=message):
+        build_snapshot(_manifest_with_vinculos(tmp_path, vinculos))
 
 
 def test_ignores_preview_fields_outside_the_contract(built):
@@ -203,6 +271,7 @@ def _manifest(tmp_path: Path) -> dict:
         entry["revisoes"] = [str((base / item).resolve()) for item in entry["revisoes"]]
     raw["normalizacoes"] = str((base / raw["normalizacoes"]).resolve())
     raw["ids_cursos"] = str((base / raw["ids_cursos"]).resolve())
+    raw["vinculos_centros"] = str((base / raw["vinculos_centros"]).resolve())
     return raw
 
 

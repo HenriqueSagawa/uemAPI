@@ -12,7 +12,7 @@
     "grau": "Engenheiro Agrícola",
     "modalidade": "presencial",
     "campus_id": "car",
-    "centro_sigla": null,
+    "centro_sigla": "CCA",
     "departamento_sigla": null
   },
   {
@@ -28,7 +28,7 @@
     "grau": "Engenheiro Agrônomo",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CCA",
     "departamento_sigla": null
   },
   {
@@ -44,7 +44,7 @@
     "grau": "Arquiteto e Urbanista",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -60,7 +60,7 @@
     "grau": "Engenheiro Ambiental",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -76,7 +76,7 @@
     "grau": "Engenheiro Civil",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -92,7 +92,7 @@
     "grau": "Engenheiro de Alimentos",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -108,7 +108,7 @@
     "grau": "Engenheiro de computação",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -124,7 +124,7 @@
     "grau": "Médico Veterinário",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CCA",
     "departamento_sigla": null
   },
   {
@@ -140,7 +140,7 @@
     "grau": "Tecnólogo em Alimentos",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -156,7 +156,7 @@
     "grau": "Tecnólogo em Construção Civil",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -172,7 +172,7 @@
     "grau": null,
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -188,7 +188,7 @@
     "grau": "Tecnólogo em Meio Ambiente",
     "modalidade": "presencial",
     "campus_id": "cau",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -204,7 +204,7 @@
     "grau": "Bacharel em Ciências Contábeis",
     "modalidade": "presencial",
     "campus_id": "crc",
-    "centro_sigla": null,
+    "centro_sigla": "CSA",
     "departamento_sigla": null
   },
   {
@@ -220,7 +220,7 @@
     "grau": "Bacharel em Design",
     "modalidade": "presencial",
     "campus_id": "crc",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -236,7 +236,7 @@
     "grau": "Bacharel em Moda",
     "modalidade": "presencial",
     "campus_id": "crc",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -252,7 +252,7 @@
     "grau": "Licenciado em Pedagogia",
     "modalidade": "presencial",
     "campus_id": "crc",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -268,7 +268,7 @@
     "grau": "Engenheiro de Produção",
     "modalidade": "presencial",
     "campus_id": "crg",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -284,7 +284,7 @@
     "grau": "Engenheiro Têxtil",
     "modalidade": "presencial",
     "campus_id": "crg",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -300,7 +300,7 @@
     "grau": "Licenciado em Física",
     "modalidade": "presencial",
     "campus_id": "crg",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -316,7 +316,7 @@
     "grau": "Bacharel em Física Médica",
     "modalidade": "presencial",
     "campus_id": "crg",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -332,7 +332,7 @@
     "grau": "Bacharel em Educação Física e Licenciado em Educação Física",
     "modalidade": "presencial",
     "campus_id": "crv",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -348,7 +348,7 @@
     "grau": "Licenciado em História",
     "modalidade": "presencial",
     "campus_id": "crv",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -364,7 +364,7 @@
     "grau": "Bacharel em Serviço Social",
     "modalidade": "presencial",
     "campus_id": "crv",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -380,7 +380,7 @@
     "grau": "Bacharel em Administração",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CSA",
     "departamento_sigla": null
   },
   {
@@ -396,7 +396,7 @@
     "grau": "Engenheiro Agrônomo",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCA",
     "departamento_sigla": null
   },
   {
@@ -412,7 +412,7 @@
     "grau": "Arquiteto e Urbanista",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -428,7 +428,7 @@
     "grau": "Licenciado em Teatro",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -444,7 +444,7 @@
     "grau": "Licenciado em Artes Visuais",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -460,7 +460,7 @@
     "grau": "Biomédico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -476,7 +476,7 @@
     "grau": "Bioquímico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCB",
     "departamento_sigla": null
   },
   {
@@ -492,7 +492,7 @@
     "grau": "Bacharel em Biotecnologia",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCB",
     "departamento_sigla": null
   },
   {
@@ -508,7 +508,7 @@
     "grau": "Bacharel em Ciência da Computação",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -524,7 +524,7 @@
     "grau": null,
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCB",
     "departamento_sigla": null
   },
   {
@@ -540,7 +540,7 @@
     "grau": "Bacharel em Ciências Contábeis",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CSA",
     "departamento_sigla": null
   },
   {
@@ -556,7 +556,7 @@
     "grau": "Bacharel em Ciências Econômicas",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CSA",
     "departamento_sigla": null
   },
   {
@@ -572,7 +572,7 @@
     "grau": "Bacharel e/ou Licenciado em Ciências Sociais",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -588,7 +588,7 @@
     "grau": "Bacharel em Comunicação e Multimeios",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -604,7 +604,7 @@
     "grau": "Bacharel em Direito",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CSA",
     "departamento_sigla": null
   },
   {
@@ -620,7 +620,7 @@
     "grau": "Licenciado ou Bacharel em Educação Física",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -636,7 +636,7 @@
     "grau": "Enfermeiro",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -652,7 +652,7 @@
     "grau": "Engenheiro Civil",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -668,7 +668,7 @@
     "grau": "Engenheiro de Alimentos",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -684,7 +684,7 @@
     "grau": "Engenheiro de Controle e Automação",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -700,7 +700,7 @@
     "grau": "Engenheiro de Produção",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -716,7 +716,7 @@
     "grau": "Bacharel em Engenharia de Software",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -732,7 +732,7 @@
     "grau": "Engenheiro Eletricista",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -748,7 +748,7 @@
     "grau": "Engenheiro Mecânico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -764,7 +764,7 @@
     "grau": "Engenheiro Químico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -780,7 +780,7 @@
     "grau": "Engenheiro Têxtil",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CTC",
     "departamento_sigla": null
   },
   {
@@ -796,7 +796,7 @@
     "grau": "Bacharelado",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -812,7 +812,7 @@
     "grau": "Farmacêutico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -828,7 +828,7 @@
     "grau": "Licenciado em Filosofia",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -844,7 +844,7 @@
     "grau": "Licenciado ou Bacharel em Física",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -860,7 +860,7 @@
     "grau": "Bacharel em Geografia e/ou Licenciado em Geografia",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -876,7 +876,7 @@
     "grau": "Licenciado em História",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -892,7 +892,7 @@
     "grau": "Licenciado em Letras / Bacharel em Tradução",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -908,7 +908,7 @@
     "grau": "Bacharel em Matemática ou Licenciado em Matemática",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -924,7 +924,7 @@
     "grau": "Médico",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -940,7 +940,7 @@
     "grau": null,
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -956,7 +956,7 @@
     "grau": "Bacharel em Nutrição",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -972,7 +972,7 @@
     "grau": "Cirurgião Dentista",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCS",
     "departamento_sigla": null
   },
   {
@@ -988,7 +988,7 @@
     "grau": "Licenciado em Pedagogia",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -1004,7 +1004,7 @@
     "grau": "Psicólogo",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -1020,7 +1020,7 @@
     "grau": "Licenciado em Química e Bacharel em Química.",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCE",
     "departamento_sigla": null
   },
   {
@@ -1036,7 +1036,7 @@
     "grau": "Bacharel em Secretariado Executivo Trilíngue",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -1052,7 +1052,7 @@
     "grau": "Bacharel em Serviço Social",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCH",
     "departamento_sigla": null
   },
   {
@@ -1068,7 +1068,7 @@
     "grau": "Zootecnista",
     "modalidade": "presencial",
     "campus_id": "sede",
-    "centro_sigla": null,
+    "centro_sigla": "CCA",
     "departamento_sigla": null
   }
 ]
