@@ -1,10 +1,11 @@
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 
+from app.api.v1 import dependencies
 from app.collectors.ru import collect_ru
 from app.core.config import Settings
 from app.main import create_app
@@ -191,3 +192,87 @@ async def test_ru_works_without_academic_snapshot(tmp_path: Path):
             assert (await client.get("/v1/ru")).status_code == 200
             assert (await client.get("/v1/ru/cardapio")).status_code == 200
             assert (await client.get("/v1/cursos")).status_code == 503
+
+
+async def _get_hoje(data_dir: Path, hoje: date):
+    app = _app(data_dir)
+    app.dependency_overrides[dependencies.get_hoje] = lambda: hoje
+    async with app.router.lifespan_context(app):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            return await client.get("/v1/ru/hoje")
+
+
+@pytest.mark.anyio
+async def test_hoje_returns_only_the_current_day(tmp_path: Path):
+    _write_ru(tmp_path, operacional=False)
+    cardapio = json.loads((tmp_path / "ru" / "cardapio.json").read_text(encoding="utf-8"))
+
+    response = await _get_hoje(tmp_path, date(2026, 12, 2))
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["data"] == "2026-12-02"
+    assert body == {
+        **cardapio["dias"][2],
+        "ano_inferido": True,
+        "aviso": cardapio["aviso"],
+        "fonte": body["fonte"],
+    }
+    assert body["fonte"]["source_id"] == "ru_uem"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("hoje", [date(2026, 12, 5), date(2026, 12, 7), date(2027, 12, 2)])
+async def test_hoje_without_menu_is_not_found(tmp_path: Path, hoje: date):
+    _write_ru(tmp_path)
+
+    response = await _get_hoje(tmp_path, hoje)
+
+    assert response.status_code == 404
+    assert response.json()["error"] == {
+        "code": "not_found",
+        "message": "Não há cardápio publicado para hoje",
+        "details": {"data": hoje.isoformat()},
+    }
+
+
+@pytest.mark.anyio
+async def test_hoje_explains_discarded_day(tmp_path: Path):
+    _write_ru(tmp_path)
+    path = tmp_path / "ru" / "cardapio.json"
+    cardapio = json.loads(path.read_text(encoding="utf-8"))
+    dia = cardapio["dias"].pop(2)
+    cardapio["dias_descartados"] = [
+        {
+            "rotulo_origem": dia["rotulo_origem"],
+            "motivo": "data repetida",
+            "tradicional": dia["tradicional"],
+            "vegetariano": dia["vegetariano"],
+        }
+    ] * 2
+    path.write_text(json.dumps(cardapio), encoding="utf-8")
+
+    response = await _get_hoje(tmp_path, date(2026, 12, 2))
+    assert response.status_code == 404
+    assert "dias_descartados" in response.json()["error"]["message"]
+
+    other_year = await _get_hoje(tmp_path, date(2027, 12, 2))
+    assert "dias_descartados" not in other_year.json()["error"]["message"]
+
+
+@pytest.mark.anyio
+async def test_hoje_without_snapshot_is_unavailable(tmp_path: Path):
+    response = await _get_hoje(tmp_path, date(2026, 12, 2))
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "data_unavailable"
+
+
+@pytest.mark.anyio
+async def test_hoje_uses_brasilia_date(monkeypatch: pytest.MonkeyPatch):
+    class FrozenDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 3, 1, 30, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr(dependencies, "datetime", FrozenDatetime)
+    assert await dependencies.get_hoje() == date(2026, 12, 2)
