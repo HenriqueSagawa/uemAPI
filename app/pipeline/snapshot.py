@@ -17,6 +17,7 @@ from app.pipeline.normalizations import (
     apply_proposals,
     load_proposals,
 )
+from app.pipeline.vinculos import VinculoCentro, VinculoError, load_vinculos
 from app.review.cursos import load_course_preview
 from app.review.previews import fingerprint, load_preview
 from app.services.repository import DatasetError, parse_snapshot
@@ -39,6 +40,7 @@ class SnapshotManifest:
     path: Path
     normalizacoes: Path | None
     ids_cursos: Path
+    vinculos_centros: Path | None
     inputs: dict[str, DatasetInputs]
 
 
@@ -107,7 +109,18 @@ def load_manifest(path: Path) -> SnapshotManifest:
     ids_cursos_path = (base / ids_cursos).resolve()
     if not ids_cursos_path.is_file():
         raise SnapshotError(f"mapeamento de IDs de cursos não encontrado: {ids_cursos}")
-    return SnapshotManifest(path.resolve(), normalizacoes_path, ids_cursos_path, inputs)
+    vinculos = raw.get("vinculos_centros")
+    if vinculos is not None:
+        if not isinstance(vinculos, str) or not vinculos.strip():
+            raise SnapshotError("caminho de vínculos de cursos inválido")
+        vinculos_path = (base / vinculos).resolve()
+        if not vinculos_path.is_file():
+            raise SnapshotError(f"vínculos de cursos não encontrados: {vinculos}")
+    else:
+        vinculos_path = None
+    return SnapshotManifest(
+        path.resolve(), normalizacoes_path, ids_cursos_path, vinculos_path, inputs
+    )
 
 
 def _load_course_ids(path: Path) -> dict[str, str]:
@@ -140,6 +153,20 @@ def _load_course_ids(path: Path) -> dict[str, str]:
         ids[key] = value
         values.add(value)
     return ids
+
+
+def _load_course_centers(path: Path | None, course_ids: dict[str, str]) -> dict[str, VinculoCentro]:
+    """Carrega os vínculos e confere se cada um aponta para o ID estável do curso."""
+    if path is None:
+        return {}
+    try:
+        vinculos = load_vinculos(path)
+    except VinculoError as exc:
+        raise SnapshotError(str(exc)) from exc
+    for key, vinculo in vinculos.items():
+        if key in course_ids and course_ids[key] != vinculo.curso_id:
+            raise SnapshotError(f"vínculo com ID divergente do mapeamento: {vinculo.curso_id}")
+    return vinculos
 
 
 def _review_gate(path: Path, coverage: list[str]) -> None:
@@ -241,6 +268,7 @@ def _project(
     records: dict[str, dict[str, dict[str, Any]]],
     previews: dict[str, _PreviewSet],
     course_ids: dict[str, str],
+    vinculos: dict[str, VinculoCentro],
 ) -> tuple[
     dict[str, list[dict[str, Any]]],
     list[str],
@@ -269,7 +297,8 @@ def _project(
                 item["id"] = published_id
                 item["nivel"] = "graduacao"
                 item["grau"] = _course_grau(record, grau_problems)
-                item["centro_sigla"] = None
+                vinculo = vinculos.get(key)
+                item["centro_sigla"] = vinculo.centro_sigla if vinculo else None
                 item["departamento_sigla"] = None
             items.append(item)
         items.sort(key=lambda entry: str(entry["id"]).casefold())
@@ -317,6 +346,7 @@ def build_snapshot(manifest_path: Path) -> BuiltSnapshot:
     """Gera os quatro datasets somente a partir de lotes com decisões finais."""
     manifest = load_manifest(manifest_path)
     course_ids = _load_course_ids(manifest.ids_cursos)
+    vinculos = _load_course_centers(manifest.vinculos_centros, course_ids)
     coverage: list[str] = []
     previews = {
         name: _load_previews(name, manifest.inputs[name], coverage)
@@ -330,7 +360,9 @@ def build_snapshot(manifest_path: Path) -> BuiltSnapshot:
     if manifest.normalizacoes is not None:
         records, outcome = apply_proposals(load_proposals(manifest.normalizacoes), records, digests)
 
-    datasets, ignored_fields, grau_problems, unused_ids = _project(records, previews, course_ids)
+    datasets, ignored_fields, grau_problems, unused_ids = _project(
+        records, previews, course_ids, vinculos
+    )
     _validate(datasets)
     aplicadas, ignoradas = _applied_report(outcome)
     report = {
@@ -340,6 +372,11 @@ def build_snapshot(manifest_path: Path) -> BuiltSnapshot:
         "ids_cursos": str(manifest.ids_cursos),
         "ids_cursos_utilizados": len(course_ids) - len(unused_ids),
         "ids_cursos_nao_utilizados": unused_ids,
+        "vinculos_centros": str(manifest.vinculos_centros) if manifest.vinculos_centros else None,
+        "vinculos_centros_nao_utilizados": sorted(set(vinculos) - set(records["cursos"])),
+        "cursos_sem_centro": [
+            item["id"] for item in datasets["cursos"] if item["centro_sigla"] is None
+        ],
         "contagens": {name: len(datasets[name]) for name in DATASETS},
         "normalizacoes_aplicadas": aplicadas,
         "normalizacoes_ignoradas": ignoradas,
