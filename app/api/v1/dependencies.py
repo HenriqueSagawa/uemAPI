@@ -1,10 +1,19 @@
+from datetime import date, datetime
 from typing import Annotated
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends, Query, Request
 
 from app.core.errors import ApiError
 from app.schemas.ru import Cardapio, Operacional
 from app.services.repository import Snapshot
+
+FUSO_UEM = ZoneInfo("America/Sao_Paulo")
+
+
+async def get_hoje() -> date:
+    """Data corrente em Maringá, independente do fuso do servidor."""
+    return datetime.now(FUSO_UEM).date()
 
 
 async def get_snapshot(request: Request) -> Snapshot:
@@ -28,6 +37,7 @@ async def get_ru_operacional(request: Request) -> Operacional:
     return operacional
 
 
+HojeDep = Annotated[date, Depends(get_hoje)]
 SnapshotDep = Annotated[Snapshot, Depends(get_snapshot)]
 RuCardapioDep = Annotated[Cardapio, Depends(get_ru_cardapio)]
 RuOperacionalDep = Annotated[Operacional, Depends(get_ru_operacional)]
