@@ -7,6 +7,11 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- Rota `/v1/ru/hoje`, que devolve só o cardápio do dia corrente (fuso de
+  Brasília), com `404 not_found` quando não há cardápio publicado para a data.
+
 ## [0.2.0] - 2026-12-11
 
 ### Adicionado

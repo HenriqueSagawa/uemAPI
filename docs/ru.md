@@ -15,11 +15,16 @@ tiles `collective.cover` do Plone, sem uma API JSON pública separada. A página
 | --- | --- |
 | `GET /v1/ru` | cardápio + operacional |
 | `GET /v1/ru/cardapio` | somente o cardápio |
+| `GET /v1/ru/hoje` | somente o dia corrente do cardápio |
 | `GET /v1/health` | estado acadêmico e campo aditivo `ru` |
 
-O `/v1/ru` exige as duas partes. O `/v1/ru/cardapio` continua disponível quando
-apenas o operacional está ausente. Quando o cardápio falta, as duas rotas
-respondem `503 data_unavailable`.
+O `/v1/ru` exige as duas partes. O `/v1/ru/cardapio` e o `/v1/ru/hoje` continuam
+disponíveis quando apenas o operacional está ausente. Quando o cardápio falta,
+as três rotas respondem `503 data_unavailable`.
+
+O `/v1/ru/hoje` usa a data corrente no fuso `America/Sao_Paulo`, não a do
+servidor. Fim de semana, feriado, semana ainda não atualizada ou data descartada
+respondem `404 not_found`; a rota nunca devolve o cardápio de outro dia.
 
 ## Estrutura da fonte
 

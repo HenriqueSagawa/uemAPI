@@ -147,6 +147,9 @@ curl "http://127.0.0.1:8000/v1/departamentos?centro=CCE"
 # Cursos de um câmpus
 curl "http://127.0.0.1:8000/v1/cursos?campus=cau"
 
+# Cardápio de hoje do RU
+curl http://127.0.0.1:8000/v1/ru/hoje
+
 # Cardápio da semana do RU
 curl http://127.0.0.1:8000/v1/ru/cardapio
 
@@ -266,6 +269,7 @@ curl "http://127.0.0.1:8000/v1/campi?page=9"
 | `GET` | [`/v1/cursos/{id}`](#get-v1cursosid) | Um curso | |
 | `GET` | [`/v1/ru`](#get-v1ru) | Cardápio e informações operacionais do RU | |
 | `GET` | [`/v1/ru/cardapio`](#get-v1rucardapio) | Só o cardápio da semana | |
+| `GET` | [`/v1/ru/hoje`](#get-v1ruhoje) | Só o cardápio de hoje | |
 
 Todas as listas aceitam `page` e `page_size`, descritos em [Convenções](#convenções-da-api). As rotas do RU devolvem um objeto único, sem envelope `data` nem paginação.
 
@@ -675,6 +679,34 @@ A página do RU mostra as datas como `dd/mm`; o ano é inferido pela semana mais
 
 </details>
 
+### `GET /v1/ru/hoje`
+
+Devolve só o cardápio do dia corrente, no fuso de Brasília. Assim como `/v1/ru/cardapio`, não depende das informações operacionais e responde `503 data_unavailable` quando o cardápio não foi carregado.
+
+Quando não há cardápio para a data (fim de semana, feriado, semana ainda não atualizada ou data repetida na fonte), responde `404 not_found`, com a data consultada em `details.data`.
+
+<details>
+<summary>Exemplo: <code>/v1/ru/hoje</code></summary>
+
+```json
+{
+  "data": "2026-12-15",
+  "dia_semana": "terça-feira",
+  "rotulo_origem": "15/12",
+  "tradicional": ["Bisteca Suína Assada", "Macarrão à Bolonhesa"],
+  "vegetariano": ["PTS ao Molho Vermelho", "Macarrão ao Alho e Óleo"],
+  "ano_inferido": true,
+  "aviso": "ATENÇÃO: O cardápio semanal está sujeito a alterações, sem aviso prévio, por motivos operacionais e de abastecimento.",
+  "fonte": {
+    "source_id": "ru_uem",
+    "url": "https://ru.uem.br/",
+    "consultado_em": "2026-12-15T08:51:14-03:00"
+  }
+}
+```
+
+</details>
+
 <br>
 
 ## Erros
@@ -695,7 +727,7 @@ Os erros das rotas de dados seguem sempre o mesmo envelope:
 
 | HTTP | `code` | Quando acontece |
 | :---: | --- | --- |
-| `404` | `not_found` | O `id` ou a `sigla` pedidos não existem. `details` traz o valor recebido. |
+| `404` | `not_found` | O `id` ou a `sigla` pedidos não existem. `details` traz o valor recebido. Em `/v1/ru/hoje`, não há cardápio para a data atual. |
 | `422` | `validation_error` | Parâmetro inválido: `page` menor que 1, `page_size` fora de 1 a 100, filtro vazio. |
 | `500` | `internal_error` | Falha inesperada. O detalhe vai para o log do servidor, não para a resposta. |
 | `503` | `data_unavailable` | O snapshot não foi carregado. Todas as rotas de dados respondem assim até ele estar disponível. Nas rotas do RU, vale para a parte do RU que a rota exige. |
@@ -905,7 +937,7 @@ Estas lacunas são conhecidas e deliberadas. Antes de reportar uma ausência com
 | O ano das datas do cardápio do RU é inferido. | A página mostra só `dd/mm`; `ano_inferido` é sempre `true`. |
 | A página do RU às vezes repete uma data em duas linhas. | As linhas repetidas vão para `dias_descartados`, e `dias` pode ter menos de cinco dias. |
 | Mudanças diárias do RU anunciadas no Instagram não são capturadas. | O cardápio reflete só a página `ru.uem.br`. |
-| Uma atualização de `data/ru/` só chega à API após reinício ou redeploy. | Sem deploy automático, a API pode servir o cardápio da semana anterior. |
+| Uma atualização de `data/ru/` só chega à API após reinício ou redeploy. | Sem deploy automático, a API pode servir o cardápio da semana anterior, e `/v1/ru/hoje` responde `404`. |
 
 <br>
 
