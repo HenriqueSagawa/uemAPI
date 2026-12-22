@@ -11,6 +11,14 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 - Rota `/v1/ru/hoje`, que devolve só o cardápio do dia corrente (fuso de
   Brasília), com `404 not_found` quando não há cardápio publicado para a data.
+- CORS liberado para qualquer origem, só com `GET` e sem credenciais: páginas web
+  podem chamar a API direto do navegador, e as respostas de erro também são
+  legíveis.
+
+### Documentação
+
+- Instância pública <https://uem-api.vercel.app> e deploy automático na Vercel a
+  cada push na `main` documentados no README e em `docs/ru.md`.
 
 ## [0.2.0] - 2026-12-11
 

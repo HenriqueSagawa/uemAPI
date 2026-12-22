@@ -36,4 +36,7 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def internal_error_handler(_request: Request, exc: Exception):
         logger.exception("Falha inesperada na API", exc_info=exc)
-        return _response(500, "internal_error", "Erro interno do serviço")
+        response = _response(500, "internal_error", "Erro interno do serviço")
+        # Este handler roda fora do CORSMiddleware; sem o cabeçalho, o navegador esconde o erro.
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        return response
