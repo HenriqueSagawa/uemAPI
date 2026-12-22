@@ -1,0 +1,444 @@
+{
+  "versao": 1,
+  "nota": "Capturas locais consultadas neste lote. Os arquivos brutos não são versionados.",
+  "capturas": [
+    {
+      "url": "http://www.cch.uem.br/resolucoes/2022/091_22-b.pdf",
+      "consultado_em": "2026-12-22T03:59:58+00:00",
+      "bytes": 1385292,
+      "sha256": "f65db1805403f1c57e060c09967a9abd1aa2caa41817b004b0adca23c8c74bf5"
+    },
+    {
+      "url": "https://ccb.uem.br/graduacao",
+      "consultado_em": "2026-12-22T03:57:16+00:00",
+      "bytes": 28195,
+      "sha256": "1342146cd91590ac292862a217f2eac40b8860b4c311100dca82edbd60141e81"
+    },
+    {
+      "url": "https://cce.uem.br/cursos-de-graduacao",
+      "consultado_em": "2026-12-22T03:52:45+00:00",
+      "bytes": 26462,
+      "sha256": "7476963432e708fc5a78cb50ea88c5fde05b7bf49360b5f8e2f9a7d07982409f"
+    },
+    {
+      "url": "https://cch.uem.br/graduacao-1",
+      "consultado_em": "2026-12-22T03:52:45+00:00",
+      "bytes": 27595,
+      "sha256": "b884cce67391737ebd73a3507374798c8301415609524cbc4b599f448b7a6bbe"
+    },
+    {
+      "url": "https://cch.uem.br/resolucoes/2024/205_24.pdf",
+      "consultado_em": "2026-12-22T04:03:22+00:00",
+      "bytes": 1116409,
+      "sha256": "c822e6602061267e7b1cf220eac0c78c673218c5def8dd4de55d576d0652a2d9"
+    },
+    {
+      "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+      "consultado_em": "2026-12-22T03:57:37+00:00",
+      "bytes": 31456,
+      "sha256": "cfc71ec9b2568b89129778386f1aac9579660f3387f0a669728362f6235b1375"
+    },
+    {
+      "url": "https://ctc.uem.br/graduacao-1",
+      "consultado_em": "2026-12-22T03:52:45+00:00",
+      "bytes": 40271,
+      "sha256": "22623942635f643c6eb83f5fa777e21d58d50577cebd111efe5a77fb9b9b95b1"
+    },
+    {
+      "url": "https://noticias.uem.br/uem-estreia-curso-de-engenharia-de-controle-e-automacao-com-foco-em-ia",
+      "consultado_em": "2026-12-22T04:01:21+00:00",
+      "bytes": 326133,
+      "sha256": "de31ffce46b3df285a64578689853c6bddde2584a443ccd04a7a157929ca1ec0"
+    },
+    {
+      "url": "https://pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20260319_171922-acfrogb2xck9efm_e7t9wx_9gdmr6gvthi5_v_bkzoeebp85mjwdelhpicclfunbyu1vmbotayazp_fs7ifobbwbetvevpvwm1l9xugyqrs7whkyo22ll5llw4hukjvtyiurqxadhao5qlm1mvpri4nnuyah9fbqhejpmn0uq.pdf",
+      "consultado_em": "2026-12-22T03:57:55+00:00",
+      "bytes": 4228929,
+      "sha256": "fa2d7249d51f451b57b858e3e329e11a8ead69a6cf05a082fbcbf287bd5a9618"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_103726-administracao.pdf",
+      "consultado_em": "2026-12-22T03:57:47+00:00",
+      "bytes": 1302729,
+      "sha256": "df1a8c4e32fb958fea5afa4e1321d0714f13513631c06bd50080792defb5de74"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_105713-engenhariaeletrica.pdf",
+      "consultado_em": "2026-12-22T03:57:52+00:00",
+      "bytes": 7636766,
+      "sha256": "c2c5bd465e84ca2b2420aede710e809360b54d643f3dd204f748bacefafd5ed2"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_110625-projeto_pedagogico_secretariado.pdf",
+      "consultado_em": "2026-12-22T03:57:56+00:00",
+      "bytes": 7809814,
+      "sha256": "c36467030220b04ae9b244679f8a95b25dfdaa54f65142702f17157f3a925190"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135607-agronomia_umuarama.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 3676780,
+      "sha256": "2769dced7d63194f8dff329e3fa333f944c8306ad71e486ddac591f26607d65c"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135654-agronomia_maringa.pdf",
+      "consultado_em": "2026-12-22T03:57:47+00:00",
+      "bytes": 4047087,
+      "sha256": "74341e157000b8b04607e10d42ff8f741e6a4fc83531d5d75bfca5798ac1fa2e"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135721-arquitetura.pdf",
+      "consultado_em": "2026-12-22T03:57:48+00:00",
+      "bytes": 1814877,
+      "sha256": "39dcff75a406daa3463bb562c0f5db2dc96d502c43dc20015c09244517873363"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135744-artescenicas.pdf",
+      "consultado_em": "2026-12-22T03:57:48+00:00",
+      "bytes": 2056872,
+      "sha256": "c9bd769443bf8e7229f40970ce77cb57a8c95129c6af440c663a3c50d8852241"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135805-artesvisuais.pdf",
+      "consultado_em": "2026-12-22T03:57:47+00:00",
+      "bytes": 800975,
+      "sha256": "1beadefa1cdfb616bfa22988f3abfd864e81f1d2783a7bf491e6e0aba8b09e22"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140100-biologia_licenciatura.pdf",
+      "consultado_em": "2026-12-22T03:57:49+00:00",
+      "bytes": 6332920,
+      "sha256": "73991c7c697f06828a562864ed04db098c94822f9396224d73b5e82060ee8dd9"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140125-biologia_bacharelado.pdf",
+      "consultado_em": "2026-12-22T03:57:49+00:00",
+      "bytes": 3362363,
+      "sha256": "0dd28b35f82c8a9a06e2a52bdfe04afe8647142d0d897d4ab2df4da6f3503795"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140158-biomedicina.pdf",
+      "consultado_em": "2026-12-22T03:57:48+00:00",
+      "bytes": 2815072,
+      "sha256": "52fbac6fc3670fc77924447fe353f42a391a2431445885f325663a162db9e456"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140220-bioquimica.pdf",
+      "consultado_em": "2026-12-22T03:57:48+00:00",
+      "bytes": 1426228,
+      "sha256": "1ae9ff6d20cd487a146ff11b0bad53ae931805359efde71693c1d2ac7643cd61"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140237-biotecnologia.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 2253265,
+      "sha256": "19c8e497d4baf3deae3b1e738e1346ef8e6945588a8e4b28ef088a7e4c728cfa"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140255-cienciadacomputacao.pdf",
+      "consultado_em": "2026-12-22T03:57:48+00:00",
+      "bytes": 1170460,
+      "sha256": "5c8247470ce8af82c3a128cdabd616daf4aa3813b8fd2dfc75273c00693a9217"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140320-cienciascontabeis.pdf",
+      "consultado_em": "2026-12-22T03:57:49+00:00",
+      "bytes": 2242650,
+      "sha256": "f1bd249df9a1870698b20ecffda76420ef1d86aced95748705302c5dbfadd02f"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140339-cienciascontabeis_cianorte.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 2242652,
+      "sha256": "5defda724e974a03f8b341323c2f413f1423842a2e701a9d7c49a1d4cf9f33f0"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140402-ciencias_economicas.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 2958259,
+      "sha256": "c89a3def24c3b6a07fbfa1ce32124406d6adcfd1fdc3d70bc729635073d604f4"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140433-ciencias_sociais_licenciatura.pdf",
+      "consultado_em": "2026-12-22T03:57:49+00:00",
+      "bytes": 828955,
+      "sha256": "8b70af4a81cf23547d52680dd5ee6f04f6cf4a98b01e5a7cd5d5f8a460f7ff21"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140443-ciencias_sociais_bacharelado.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 885684,
+      "sha256": "b5de22c172892300743fd09f0190ffb4656a80a3c80c57e952f17fabab7017c2"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140505-comunicacaoemultimeios.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 960576,
+      "sha256": "fbe7fdb6434d078dca2ce3b6f4f055f7d3d853cc67f5118170ab9d5606aa34a5"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140546-direito.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 2920464,
+      "sha256": "cd15b12e8eca9fedf17a542b3c26322631620b9a3ee3924a35c9e798de95a487"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140705-educacaofisicaivaipora.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 1066963,
+      "sha256": "9ab3de8a79ed37f2920bea3bef43038f2d47508a3f6a979df9fdd94c115f0dd2"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140729-educacaofisicamaringa.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 3052679,
+      "sha256": "387d46093d4225ed0263c6b3205d22d99f0a4ea9b2ec0144582f50005513b671"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140750-enfermagem.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 1024995,
+      "sha256": "f93f22aa5941fd6f08fc98fffc05e52904a693415e92bbebed8c3c1f50601e46"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140812-engenhariaagricola.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 881660,
+      "sha256": "1531882a0bd12e2d9a76643d7e4b6c3fe14a82bee9d50ba11da7550c35415f3b"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141016-engenhariaambiental.pdf",
+      "consultado_em": "2026-12-22T03:57:44+00:00",
+      "bytes": 746184,
+      "sha256": "e4b8bc5619a4b8997b70c03627a5be0e76ddf4f8ccb6db9f59036ddd8c4ac7a3"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141059-engenhariacivilumuarama.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 645093,
+      "sha256": "ef868b36ae67b8696b89cb9c41b4bbbe2029f5852c219452e53ca6edad401e41"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141210-engenhariadealimentoscau.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 990634,
+      "sha256": "adb5ec14261b09b9c96d2888a7655f034e5f3db80ab7c75f3e68ea6d16514a0a"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141248-engenhariadealimentos.pdf",
+      "consultado_em": "2026-12-22T03:57:50+00:00",
+      "bytes": 1300924,
+      "sha256": "7796c01624f36704083d7019c6908100464adf349c16b44fb027884a656d820b"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141329-engenhariamecanica.pdf",
+      "consultado_em": "2026-12-22T03:57:51+00:00",
+      "bytes": 943311,
+      "sha256": "f6cb158b4b944b6109da4f4a445a38cf8a46992365d1e9f9396365b2c42fbe2d"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141352-engenhariaquimica.pdf",
+      "consultado_em": "2026-12-22T03:57:52+00:00",
+      "bytes": 3488384,
+      "sha256": "c5b31b5d27955bffac8973bfe4f237a77cdcc0998c313e4530d9a04b7f5cd560"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141413-engenhariatextil.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 2097169,
+      "sha256": "96ec7b3d72e1bd52e9d34737a890cf6b67e015b4748afd0422c843b9d0d25b63"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141443-engenharia_producao_goioere.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 1243131,
+      "sha256": "c5eef1d4feb26f5b8dd2b1e1b76ecd12cf7945ab1157887dce74893508a5e537"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141506-estatistica.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 3592977,
+      "sha256": "cd1b3dfd155f9cbd6bd5876dfada285a74da7316322502d35859f2dec8cc6586"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141523-farmacia.pdf",
+      "consultado_em": "2026-12-22T03:57:52+00:00",
+      "bytes": 842856,
+      "sha256": "cc6ce5e22406d78a46d849d3f58098c73fffa32a42e8ac4f6048a27eec52c0ed"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141540-filosofia.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 1966694,
+      "sha256": "614f8d30b7bfae4a6da4fb4625cb055507233d1d6ef1ea0b33d1804620e7021e"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141611-fisicalicenciaturagoioere.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 1912695,
+      "sha256": "6c3b995373467bcba95e639c36787752d17e12abaa02476a13eec1fce132c957"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141711-fisica_licenciatura.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 912222,
+      "sha256": "348a9387feda6b449fd29af5712670432079f0d7ebccbf4004b617f0dc4dc76f"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141724-fisica_bacharelado.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 697132,
+      "sha256": "5dd9f18288b841ad2fc5c4c3a45dc61350a45628a16853578d131b572b1c83a7"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141751-fisicamedicagoioere.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 1967306,
+      "sha256": "e13cde2b76a37427758ae93b20f011d4b41b0648ef2f7c687acff662dd52b822"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141846-geografia_bacharelelado.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 868845,
+      "sha256": "06d8599104fe5ec7fc2f598668efa39187b0c17b12e988f8b336aa40df77ea42"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141900-geografia_licenciatura.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 3323173,
+      "sha256": "edbe839c5b9064d5d36a019cb1d04906119000228f6cc7515b1150e3376b7ac8"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141922-historiaivaipora.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 867787,
+      "sha256": "eb2a1a2af6dc898240212cb689ed83a56dcdb0176400972c4a20d6c8ad6bd7f8"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141940-historia_maringa.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 1169340,
+      "sha256": "649aded9bda6779ae588d09cff0f69fec9b16274c079a82eb7fdd36fdb5581d1"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142039-matematica_licenciatura.pdf",
+      "consultado_em": "2026-12-22T03:57:54+00:00",
+      "bytes": 2339992,
+      "sha256": "01050758419c17fea39802499b41ab2feda2b3f217fabf8789d8b7a02f817ff1"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142048-matematica_bacharelado.pdf",
+      "consultado_em": "2026-12-22T03:57:54+00:00",
+      "bytes": 1998903,
+      "sha256": "451bf02c4bc016864015a53aabc22fa6801562db3447ec0b0c37f1abeee35891"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142107-medicinaveterinaria.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 1788468,
+      "sha256": "495933da5a55e26e8c048d8d7620d0034afe4df5e7f5b3a1ccc29e15a3923269"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142123-medicina.pdf",
+      "consultado_em": "2026-12-22T03:57:54+00:00",
+      "bytes": 2390778,
+      "sha256": "0c00014c44d87d7e9e62b83fe0ba9cd972348c7ea2965527c1a847425974981a"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142142-moda.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 1350962,
+      "sha256": "64dae1074092ba0269e4704ee7ae2357e5d57ffceea131a1c38cad16a367a3e4"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142159-musica.pdf",
+      "consultado_em": "2026-12-22T03:57:54+00:00",
+      "bytes": 1729919,
+      "sha256": "b856166b99de22435742f503a4f652b1407e198bd17406a0a05efa8bd5b1e2ef"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142218-odontologia.pdf",
+      "consultado_em": "2026-12-22T03:57:54+00:00",
+      "bytes": 364975,
+      "sha256": "2b85b3f5fee124b5f5d622821582d899bc821d2b9363d07e062dc1cd9b7afbca"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142238-pedagogiacianorte.pdf",
+      "consultado_em": "2026-12-22T03:57:46+00:00",
+      "bytes": 739939,
+      "sha256": "084fa1c03b2f8af0ef51531ce9408e67501dac3a9d26bcf28008f14ca0b3e348"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142317-psicologia.pdf",
+      "consultado_em": "2026-12-22T03:57:56+00:00",
+      "bytes": 3596230,
+      "sha256": "51deb1a65678e6a7989c6797d70591caf575eb105e64836ba62dfcaade6b2b8e"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142333-qumica.pdf",
+      "consultado_em": "2026-12-22T03:57:56+00:00",
+      "bytes": 2353752,
+      "sha256": "2a08af85064bf74e74df4333fb0dbd2faf49dfb2632f1b88e5a511373485c87f"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142358-servicosocial.pdf",
+      "consultado_em": "2026-12-22T03:57:56+00:00",
+      "bytes": 3234344,
+      "sha256": "956105bfefa3aacb40f698a437196d417081d49ca9eba0d6c571fc88af30e112"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142417-tecnologiaemalimentos.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 898103,
+      "sha256": "7b089c44b56cdb21de30e3cdfa2031ac1c042e06687f6f486609b00a61f62e7a"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142436-tecnologiaemconstrucaocivil.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 822922,
+      "sha256": "e3950f03892edd63c2422d9951fdd415dfc7218f56d7ee6b0e2aeb405c0170cb"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142453-tecnologiaemmeioambiente.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 804738,
+      "sha256": "42072dc6ee3c9ad4a40a8c604b93353c3cad11f3a678eb5cd7bbe87bf3b46abf"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142510-zootecnia.pdf",
+      "consultado_em": "2026-12-22T03:57:56+00:00",
+      "bytes": 2036721,
+      "sha256": "125d2a210114552d99854377fcc25a0354e15c74dfc2e69a15cd819ef57f4f49"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230725_134231-ppcpedagogia_maringa_2023.pdf",
+      "consultado_em": "2026-12-22T03:57:55+00:00",
+      "bytes": 3790206,
+      "sha256": "10d74986e902056b83018b8b1047396eb80ae056766442799f9c5f9540d4f4e0"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20240807_081838-ppc_design_2023_quadro_matrizcurricular_atualizada.pdf",
+      "consultado_em": "2026-12-22T03:57:45+00:00",
+      "bytes": 104396,
+      "sha256": "4a8eb839f37972fe498512bb21b05c7f1692feb87e95e89b65dba08d2750f540"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20240909_083426-ppc_engenharia_civil.pdf",
+      "consultado_em": "2026-12-22T03:57:51+00:00",
+      "bytes": 872942,
+      "sha256": "1421dbcc07636eb4be000a629c8a4f4cd1da55acfe45ab3eeee5b6134fce13bf"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20250729_091113-formulario_ppc_engenhariadesoftware.pdf",
+      "consultado_em": "2026-12-22T03:57:51+00:00",
+      "bytes": 1435539,
+      "sha256": "c6075a249fb15e9b0ee16fe6c63f7916528ae049c932252c299d08e50bc61512"
+    },
+    {
+      "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20260910_103541-20230524_141413_engenhariatextil.pdf",
+      "consultado_em": "2026-12-22T03:57:53+00:00",
+      "bytes": 2097169,
+      "sha256": "96ec7b3d72e1bd52e9d34737a890cf6b67e015b4748afd0422c843b9d0d25b63"
+    }
+  ]
+}
