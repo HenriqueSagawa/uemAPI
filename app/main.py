@@ -2,6 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import campi, centros, cursos, departamentos, health, ru
 from app.core.config import Settings
@@ -51,6 +52,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.snapshot = None
     application.state.ru_cardapio = None
     application.state.ru_operacional = None
+    # API pública, só de leitura e sem credenciais: qualquer origem pode consultá-la.
+    application.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
     register_error_handlers(application)
     for router in (
         campi.router,
