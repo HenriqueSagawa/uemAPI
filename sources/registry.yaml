@@ -191,6 +191,132 @@ sources:
       Engenheiro Agrícola nem comprova ofertas, vagas ou status atuais fora do edital.
       Conferência em reviews/2026-10-22-pendencias/README.md.
 
+  ppc_graduacao:
+    dataset: cursos
+    url: "https://www.pen.uem.br/site/public/cursos"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Projetos pedagógicos em PDF vinculados nas páginas de curso da PEN. O item 1.2,
+      Órgãos de Vinculação, ou a resolução do Conselho Interdepartamental que aprova o
+      projeto, sustenta o centro do curso. A URL de cada documento está no registro de
+      vínculos. Evidências em reviews/2026-12-22-vinculos-centros/.
+
+  ctc_graduacao:
+    dataset: cursos
+    url: "https://ctc.uem.br/graduacao-1"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Lista dos cursos do Centro de Tecnologia por câmpus. Usada só para comprovar o
+      centro do curso. Evidências em reviews/2026-12-22-vinculos-centros/.
+
+  cch_graduacao:
+    dataset: cursos
+    url: "https://cch.uem.br/graduacao-1"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Lista dos cursos vinculados ao CCH por câmpus, com links para as páginas da PEN.
+      Usada só para comprovar o centro do curso. Evidências em
+      reviews/2026-12-22-vinculos-centros/.
+
+  cce_graduacao:
+    dataset: cursos
+    url: "https://cce.uem.br/cursos-de-graduacao"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Lista dos cursos do CCE por câmpus, com links para as páginas da PEN. Usada só
+      para comprovar o centro do curso. Evidências em
+      reviews/2026-12-22-vinculos-centros/.
+
+  ccb_graduacao:
+    dataset: cursos
+    url: "https://ccb.uem.br/graduacao"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Lista dos cursos de graduação do CCB. Usada só para comprovar o centro do curso.
+      Evidências em reviews/2026-12-22-vinculos-centros/.
+
+  ccs_projetos:
+    dataset: cursos
+    url: "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Lista dos projetos pedagógicos dos cursos de graduação do CCS. Usada só para
+      comprovar o centro do curso. Evidências em reviews/2026-12-22-vinculos-centros/.
+
+  cch_resolucao_205_2024:
+    dataset: cursos
+    url: "https://cch.uem.br/resolucoes/2024/205_24.pdf"
+    type: pdf
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Resolução 205/2024-CI/CCH, página PDF 1, art. 1º: projeto pedagógico de Serviço
+      Social com oferta no CRV e no Câmpus Sede. Evidências em
+      reviews/2026-12-22-vinculos-centros/.
+
+  noticias_uem:
+    dataset: cursos
+    url: "https://noticias.uem.br/uem-estreia-curso-de-engenharia-de-controle-e-automacao-com-foco-em-ia"
+    type: html
+    collector: null
+    access: public
+    role: validation
+    status: candidate
+    last_verified: "2026-12-22"
+    review_interval_days: null
+    reuse_conditions: not_verified
+    notes: >-
+      Notícia da Assessoria de Comunicação Social que informa o vínculo de Engenharia
+      de Controle e Automação com o CTC. Evidências em
+      reviews/2026-12-22-vinculos-centros/.
+
   ru_uem:
     dataset: ru
     url: "https://ru.uem.br/"

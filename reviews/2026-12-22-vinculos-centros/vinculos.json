@@ -1,0 +1,1280 @@
+{
+  "versao": 1,
+  "nota": "Centro de cada curso, com a evidência oficial que o sustenta. Curso sem evidência não entra neste arquivo e fica com centro_sigla null.",
+  "cursos": [
+    {
+      "campus_id": "car",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/7e57e246c1bb9a6a19bde73c135003e110ad48e3",
+      "id": "car-engenharia-agricola",
+      "centro_sigla": "CCA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140812-engenhariaagricola.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Agrárias - CCA"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/2306fd6d3b09ce5866f54d562f1bd4d61ef4d310",
+      "id": "cau-agronomia",
+      "centro_sigla": "CCA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135607-agronomia_umuarama.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Agrárias – CCA"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/70e5bf25384d1a42edf69f9a21b1afd2706264bf",
+      "id": "cau-arquitetura-e-urbanismo-cau",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Arquitetura e Urbanismo"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/502733aa2bd2cec35fc203e1c943d5bb0fb9ea85",
+      "id": "cau-engenharia-ambiental",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141016-engenhariaambiental.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 071/2022-CI/CTC"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Engenharia Ambiental"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/6a7aab799e7ad63d1b1c6da013dad55a60e530c6",
+      "id": "cau-engenharia-civil",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141059-engenhariacivilumuarama.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 062/2022-CI/CTC"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Engenharia Civil"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/9d641693818e10613e10ed81ffb304538b5879af",
+      "id": "cau-engenharia-de-alimentos",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141210-engenhariadealimentoscau.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Engenharia de Alimentos"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/43caef2d561852ad382805245aa19aa9cdc1c599",
+      "id": "cau-engenharia-de-computacao",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Engenharia de Computação"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/f542855bdcba7ef43783150e689417f8e5406d37",
+      "id": "cau-medicina-veterinaria",
+      "centro_sigla": "CCA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142107-medicinaveterinaria.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Agrárias"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/3136474849d7799daa54d076fe89e80f85edb326",
+      "id": "cau-tecnologia-em-alimentos",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142417-tecnologiaemalimentos.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 045/2022-CI/CTC"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Tecnologia em Alimentos"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/3673b5e874bc67ec1c73c09ac6355a851e381e04",
+      "id": "cau-tecnologia-em-construcao-civil",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142436-tecnologiaemconstrucaocivil.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 060/2022-CI/CTC"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e071ea6754a5cdba3184864e2b48e9daa134817b",
+      "id": "cau-tecnologia-em-gastronomia",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Umuarama",
+          "trecho": "Tecnologia em Gastronomia"
+        }
+      ]
+    },
+    {
+      "campus_id": "cau",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/a5180cfbe7d6195130bef28fb542f14fa45efa56",
+      "id": "cau-tecnologia-em-meio-ambiente",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142453-tecnologiaemmeioambiente.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 058/2022-CI/CTC"
+        }
+      ]
+    },
+    {
+      "campus_id": "crc",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/aeadaf59937288022995e17ad2cbd6141a15859d",
+      "id": "crc-ciencias-contabeis",
+      "centro_sigla": "CSA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140339-cienciascontabeis_cianorte.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Sociais Aplicadas"
+        }
+      ]
+    },
+    {
+      "campus_id": "crc",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/7db3b1d39a16b27ae9d227ed395d6156bfb8f953",
+      "id": "crc-design",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20240807_081838-ppc_design_2023_quadro_matrizcurricular_atualizada.pdf",
+          "localizacao": "página PDF 1, identificação do curso",
+          "trecho": "Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Cianorte",
+          "trecho": "Design"
+        }
+      ]
+    },
+    {
+      "campus_id": "crc",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/12a7f4520fd886646eb0608605d9fe852742e108",
+      "id": "crc-moda",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142142-moda.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Cianorte",
+          "trecho": "Moda"
+        }
+      ]
+    },
+    {
+      "campus_id": "crc",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/1109473bb540238fe3211cbab0bb495018363090",
+      "id": "crc-pedagogia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142238-pedagogiacianorte.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 114/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Pedagogia"
+        }
+      ]
+    },
+    {
+      "campus_id": "crg",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/36df9dc33c5f756f7890dc8b1f7c459e872dd2d8",
+      "id": "crg-engenharia-de-producao",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141443-engenharia_producao_goioere.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: CENTRO DE TECNOLOGIA"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Goioerê",
+          "trecho": "Engenharia de Produção"
+        }
+      ]
+    },
+    {
+      "campus_id": "crg",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/040f45414df3ff3edb75520eafe9cac6d737667d",
+      "id": "crg-engenharia-textil",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141413-engenhariatextil.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Goioerê",
+          "trecho": "Engenharia Têxtil"
+        }
+      ]
+    },
+    {
+      "campus_id": "crg",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/8346c99c55ab163bfc9188a115856c546a320417",
+      "id": "crg-fisica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141611-fisicalicenciaturagoioere.pdf",
+          "localizacao": "página PDF 10, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Física"
+        }
+      ]
+    },
+    {
+      "campus_id": "crg",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/cf86ec0adf1d7e3f5fdff465b003fc3110a31bf2",
+      "id": "crg-fisica-medica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141751-fisicamedicagoioere.pdf",
+          "localizacao": "página PDF 6, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Física Médica"
+        }
+      ]
+    },
+    {
+      "campus_id": "crv",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/960b256c8c7e809d45173618739ebf2a3f427e8a",
+      "id": "crv-educacao-fisica",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140705-educacaofisicaivaipora.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 092/2022-CI/CCS"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Educação Física - campus Ivaiporã"
+        }
+      ]
+    },
+    {
+      "campus_id": "crv",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/9fc4d01378376f9de1f31f1c3f6dae2ad7a9f88c",
+      "id": "crv-historia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141922-historiaivaipora.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 080/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "História"
+        }
+      ]
+    },
+    {
+      "campus_id": "crv",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/6548081f2b5226e6b338b5183cc02209a9e309f8",
+      "id": "crv-servico-social",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142358-servicosocial.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Humanas, Letras e Artes"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Serviço Social"
+        },
+        {
+          "source_id": "cch_resolucao_205_2024",
+          "url": "https://cch.uem.br/resolucoes/2024/205_24.pdf",
+          "localizacao": "página PDF 1, RESOLUÇÃO Nº 205/2024-CI/CCH, art. 1º",
+          "trecho": "com oferta do Curso no Campus Regional do Vale do Ivaí (CRV) e no Campus Sede"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/c6e9c1b9daea38a42b28d6d97f567ce6d551aeb0",
+      "id": "sede-administracao",
+      "centro_sigla": "CSA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_103726-administracao.pdf",
+          "localizacao": "página PDF 4, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Sociais Aplicadas"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d3c228f4f03dd8ad8910dd6c06ec309f1db423a9",
+      "id": "sede-agronomia",
+      "centro_sigla": "CCA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135654-agronomia_maringa.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: CCA"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/b6573dc09a867d10270a581dae8a3166c84bc57c",
+      "id": "sede-arquitetura-e-urbanismo",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135721-arquitetura.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 070/2022-CI/CTC"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Arquitetura e Urbanismo"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/9de1325b805833842edf30b8d6b14b7a46914bff",
+      "id": "sede-artes-cenicas",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135744-artescenicas.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Humanas, Letras e Artes (CCH)"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Artes Cênicas"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/1c4e7e505f3137fa180f0e5580c8a129737f1043",
+      "id": "sede-artes-visuais",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_135805-artesvisuais.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 055/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Artes Visuais"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/c63ba080122ba603cfd83bc3483b79b53cef52a0",
+      "id": "sede-biomedicina",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140158-biomedicina.pdf",
+          "localizacao": "página PDF 1, resolução",
+          "trecho": "RESOLUÇÃO Nº 140/2022-CI/CCS, Curso de Graduação em Biomedicina (documento digitalizado, lido na imagem)"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Biomedicina"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/07144c884de58a0d5ce0cb1e89b60704a68b9104",
+      "id": "sede-bioquimica",
+      "centro_sigla": "CCB",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140220-bioquimica.pdf",
+          "localizacao": "página PDF 4, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Biológicas"
+        },
+        {
+          "source_id": "ccb_graduacao",
+          "url": "https://ccb.uem.br/graduacao",
+          "localizacao": "lista Graduação",
+          "trecho": "Bioquímica"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/22523083f7a79c12ef6fdd3045a3ee87dec80de6",
+      "id": "sede-biotecnologia",
+      "centro_sigla": "CCB",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140237-biotecnologia.pdf",
+          "localizacao": "página PDF 5, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Biológicas - CCB"
+        },
+        {
+          "source_id": "ccb_graduacao",
+          "url": "https://ccb.uem.br/graduacao",
+          "localizacao": "lista Graduação",
+          "trecho": "Biotecnologia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/036f863d951541fb0f3a74b69bbfe24f99eae65d",
+      "id": "sede-ciencia-da-computacao",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140255-cienciadacomputacao.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Ciência da Computação"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/b7cbe3319cbe1355820bcb60719e3dd5f72adaea",
+      "id": "sede-ciencias-biologicas",
+      "centro_sigla": "CCB",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140100-biologia_licenciatura.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Biológicas"
+        },
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140125-biologia_bacharelado.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Biológicas"
+        },
+        {
+          "source_id": "ccb_graduacao",
+          "url": "https://ccb.uem.br/graduacao",
+          "localizacao": "lista Graduação",
+          "trecho": "Ciências Biológicas - Presencial"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e609c318d959a8099b8bfd33bfb0904cf64ce0a1",
+      "id": "sede-ciencias-contabeis",
+      "centro_sigla": "CSA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140320-cienciascontabeis.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Sociais Aplicadas"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d59ab31e8573afe43ff5098c2d9bfc8b284a8e64",
+      "id": "sede-ciencias-economicas",
+      "centro_sigla": "CSA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140402-ciencias_economicas.pdf",
+          "localizacao": "página PDF 4, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Sociais Aplicadas"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/17bfb4afc121bb2a7f0d8a2c7b80e89e291290fb",
+      "id": "sede-ciencias-sociais",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140433-ciencias_sociais_licenciatura.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 094/2022–CI / CCH"
+        },
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140443-ciencias_sociais_bacharelado.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 093/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Ciências Sociais"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/c519c0122b004a4de534f49bb2743b1845135444",
+      "id": "sede-comunicacao-e-multimeios",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140505-comunicacaoemultimeios.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 049/2021–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Comunicação e Multimeios"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/519a2cb9db78185f88cf29cc185d33b827c22434",
+      "id": "sede-direito",
+      "centro_sigla": "CSA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140546-direito.pdf",
+          "localizacao": "página PDF 6, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: CSA – Centro de Ciências Sociais Aplicadas"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/f1f2375d3d7bd9b7277f7e5d4302cf4736025b69",
+      "id": "sede-educacao-fisica",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140729-educacaofisicamaringa.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências da Saúde (CCS)"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Educação Física - campus sede"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/3921879996d45763607d78a5a1107e0afbe77cc2",
+      "id": "sede-enfermagem",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_140750-enfermagem.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro Ciências da Saúde"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Enfermagem"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d8d9634c4fbb4b091b8b66bd181ff3b16f3b1aea",
+      "id": "sede-engenharia-civil",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20240909_083426-ppc_engenharia_civil.pdf",
+          "localizacao": "página PDF 1, identificação do curso",
+          "trecho": "Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia Civil"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/1b77ae89ab3cecbc6265ae9650a50856e8efdd55",
+      "id": "sede-engenharia-de-alimentos",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141248-engenhariadealimentos.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia de Alimentos"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e9764f0dddf8667c55086ce4bd2c43e465024fd5",
+      "id": "sede-engenharia-de-controle-e-automacao-inteligencia-artificial",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "noticias_uem",
+          "url": "https://noticias.uem.br/uem-estreia-curso-de-engenharia-de-controle-e-automacao-com-foco-em-ia",
+          "localizacao": "parágrafo sobre a oferta no Câmpus Maringá",
+          "trecho": "Vinculado ao Centro de Tecnologia (CTC)"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/68e1e85d77ef7308b6b5ac9c2b7ded5c31fb38fb",
+      "id": "sede-engenharia-de-producao",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia de Produção - Agroindústria"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/a99a3305e6ffbd5db96ef5506978504214b31397",
+      "id": "sede-engenharia-de-software",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20250729_091113-formulario_ppc_engenhariadesoftware.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia (CTC)"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia de Software"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/79b513cb43a03e85d492f06487be472692ed3ef9",
+      "id": "sede-engenharia-eletrica",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_105713-engenhariaeletrica.pdf",
+          "localizacao": "página PDF 4, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: de Tecnologia – CTC"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia Elétrica"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/b28b3a111305a333255ca38188d25e001550a3f4",
+      "id": "sede-engenharia-mecanica",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141329-engenhariamecanica.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia Mecânica"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/49e8d300892d71c2f5c276f4d30e1c94c589ea35",
+      "id": "sede-engenharia-quimica",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141352-engenhariaquimica.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia Química"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/dcffb82a4cca8e4383e5221e958095a206c79c51",
+      "id": "sede-engenharia-textil",
+      "centro_sigla": "CTC",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20260910_103541-20230524_141413_engenhariatextil.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Tecnologia"
+        },
+        {
+          "source_id": "ctc_graduacao",
+          "url": "https://ctc.uem.br/graduacao-1",
+          "localizacao": "lista do Campus Sede",
+          "trecho": "Engenharia Têxtil"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/4615bb2ede074db880b90837bf74ebcd38105268",
+      "id": "sede-estatistica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141506-estatistica.pdf",
+          "localizacao": "página PDF 4, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas - CCE"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Estatística"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/1b0eb399801d4d24fb064045ab225191932e5449",
+      "id": "sede-farmacia",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141523-farmacia.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências da Saúde (CCS)"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Farmácia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e53b26acbed443bcd3ae755221f91131fbed31e3",
+      "id": "sede-filosofia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141540-filosofia.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: de Ciências Humanas, Letras e Artes (CCH)"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Filosofia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e01f37bde71329590bac28c8df99e80927a7b5f4",
+      "id": "sede-fisica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141711-fisica_licenciatura.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141724-fisica_bacharelado.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Física"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/76b47ff84354ec3e62f4fe12bd46b85f6e0bd350",
+      "id": "sede-geografia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141846-geografia_bacharelelado.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 084/2022–CI / CCH"
+        },
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141900-geografia_licenciatura.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: CIÊNCIAS HUMANAS"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Geografia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/8ccbdb7427f60db26279a115d613303966b5533e",
+      "id": "sede-historia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_141940-historia_maringa.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Humanas, Letras e Artes (CCH)"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "História"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/c7a280761ab813afa3f63f1f9aa7eada0c7914c5",
+      "id": "sede-letras",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "http://www.cch.uem.br/resolucoes/2022/091_22-b.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 091/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Letras"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/e2539de527961dc7451ca5ac2839f9d15d2618f1",
+      "id": "sede-matematica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142039-matematica_licenciatura.pdf",
+          "localizacao": "página PDF 8, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142048-matematica_bacharelado.pdf",
+          "localizacao": "página PDF 9, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Exatas (CCE)"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Matemática"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/fa929caa1ce52eac3200a285e1c3dc694d9b804e",
+      "id": "sede-medicina",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142123-medicina.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências da Saúde"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Medicina"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/bcd3389af4e0b7690b9a3e1b73230ed35d846971",
+      "id": "sede-musica",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142159-musica.pdf",
+          "localizacao": "página PDF 1, cabeçalho da resolução que aprova o projeto",
+          "trecho": "RESOLUÇÃO Nº 082/2022–CI / CCH"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Música"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/7655d392b2a210827aeb9e9694de6a297f1e5885",
+      "id": "sede-nutricao",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20260319_171922-acfrogb2xck9efm_e7t9wx_9gdmr6gvthi5_v_bkzoeebp85mjwdelhpicclfunbyu1vmbotayazp_fs7ifobbwbetvevpvwm1l9xugyqrs7whkyo22ll5llw4hukjvtyiurqxadhao5qlm1mvpri4nnuyah9fbqhejpmn0uq.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências da Saúde"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Nutrição"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d1aa1ee83bb6686401703af6598109edfce0e346",
+      "id": "sede-odontologia",
+      "centro_sigla": "CCS",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142218-odontologia.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências da Saúde"
+        },
+        {
+          "source_id": "ccs_projetos",
+          "url": "https://ccs.uem.br/projetos-pedagogicos-dos-cursos-do-ccs",
+          "localizacao": "lista de projetos pedagógicos do CCS",
+          "trecho": "Odontologia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/fb5db4852b539ec28d56e839c082987117b3aa3d",
+      "id": "sede-pedagogia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230725_134231-ppcpedagogia_maringa_2023.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Humanas, Letras e Artes"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Pedagogia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/f62c5867b4a4ed0fe50ed12212be16c0d9dcfb38",
+      "id": "sede-psicologia",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142317-psicologia.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Centro de Ciências Humanas, Letras e Artes"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Psicologia"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d3c42d38b23e32805c12fe6b9d11703b0e02a47c",
+      "id": "sede-quimica",
+      "centro_sigla": "CCE",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142333-qumica.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Exatas"
+        },
+        {
+          "source_id": "cce_graduacao",
+          "url": "https://cce.uem.br/cursos-de-graduacao",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Química"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/f05f1ca5f7b5cdebef6b0e2692cca0f732702893",
+      "id": "sede-secretariado-executivo-trilingue",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_110625-projeto_pedagogico_secretariado.pdf",
+          "localizacao": "página PDF 1, capa",
+          "trecho": "Centro de Ciências Humanas, Letras e Artes (capa digitalizada, lida na imagem)"
+        },
+        {
+          "source_id": "cch_graduacao",
+          "url": "https://cch.uem.br/graduacao-1",
+          "localizacao": "link para a página do curso na PEN",
+          "trecho": "Secretariado Executivo Trilíngue"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/d3c90f4dbbcea8fa2eb28c852c5453760cf49d28",
+      "id": "sede-servico-social",
+      "centro_sigla": "CCH",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142358-servicosocial.pdf",
+          "localizacao": "página PDF 3, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Humanas, Letras e Artes"
+        },
+        {
+          "source_id": "cch_resolucao_205_2024",
+          "url": "https://cch.uem.br/resolucoes/2024/205_24.pdf",
+          "localizacao": "página PDF 1, RESOLUÇÃO Nº 205/2024-CI/CCH, art. 1º",
+          "trecho": "com oferta do Curso no Campus Regional do Vale do Ivaí (CRV) e no Campus Sede"
+        }
+      ]
+    },
+    {
+      "campus_id": "sede",
+      "url_detalhe": "https://www.pen.uem.br/site/public/curso/56a2c1f3b7ca46811593de059fecdcc22a95f83c",
+      "id": "sede-zootecnia",
+      "centro_sigla": "CCA",
+      "evidencias": [
+        {
+          "source_id": "ppc_graduacao",
+          "url": "https://www.pen.uem.br/site/public/assets/files/19944F3D475A0C509C267FE117F4A9F8/20230524_142510-zootecnia.pdf",
+          "localizacao": "página PDF 2, item 1.2, Órgãos de Vinculação",
+          "trecho": "Centro: Ciências Agrárias"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,11 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 - Rota `/v1/ru/hoje`, que devolve só o cardápio do dia corrente (fuso de
   Brasília), com `404 not_found` quando não há cardápio publicado para a data.
+- `centro_sigla` preenchido nos 67 cursos, com a evidência oficial de cada vínculo
+  em `reviews/2026-12-22-vinculos-centros/`. O filtro `/v1/cursos?centro=...` passa
+  a devolver resultados.
+- Chave `vinculos_centros` no manifesto do snapshot. A geração recusa vínculo sem
+  evidência, com ID divergente ou com centro inexistente.
 - CORS liberado para qualquer origem, só com `GET` e sem credenciais: páginas web
   podem chamar a API direto do navegador, e as respostas de erro também são
   legíveis.

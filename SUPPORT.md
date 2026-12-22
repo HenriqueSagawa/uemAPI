@@ -39,5 +39,6 @@ evidência não podem ser aceitas.
 
 O snapshot publicado tem limitações documentadas na
 [aprovação de publicação](reviews/2026-11-20-publicacao/README.md), incluindo
-ausência de cursos EaD, `status` desconhecido e vínculos de centro/departamento
-não preenchidos. Verifique esse documento antes de relatar uma ausência como bug.
+ausência de cursos EaD, `status` desconhecido e departamento dos cursos não
+preenchido. O centro dos cursos foi preenchido depois, em
+[`reviews/2026-12-22-vinculos-centros/`](reviews/2026-12-22-vinculos-centros/README.md). Verifique esse documento antes de relatar uma ausência como bug.

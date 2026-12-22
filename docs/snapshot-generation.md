@@ -41,6 +41,19 @@ Mudar o nome de um curso não muda o ID. Uma URL nova exige uma nova entrada e u
 nova decisão de revisão. O ID candidato do coletor continua sendo apenas uma
 proposta e não é usado diretamente em `cursos.json`.
 
+## Vínculo dos cursos com os centros
+
+A chave opcional `vinculos_centros` do manifesto aponta para o registro de vínculos,
+hoje [`vinculos.json`](../reviews/2026-12-22-vinculos-centros/vinculos.json). Ele é
+indexado por `campus_id` e `url_detalhe`, como os IDs, e cada entrada precisa ter ao
+menos uma evidência com fonte, URL, localização e trecho.
+
+A geração recusa vínculo sem evidência, curso repetido, ID diferente do mapeamento
+persistente e centro inexistente. Curso sem vínculo registrado fica com
+`centro_sigla: null` e aparece em `cursos_sem_centro` no relatório; vínculo sem curso
+aceito aparece em `vinculos_centros_nao_utilizados`. Nenhum centro é deduzido pelo
+nome do curso.
+
 ## Portão de revisão
 
 A geração é recusada quando qualquer relatório de revisão declarado no manifesto

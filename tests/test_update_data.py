@@ -130,6 +130,7 @@ def test_previous_snapshot_is_not_touched_when_review_is_pending(tmp_path, capsy
         entry["revisoes"] = [str((base / item).resolve()) for item in entry["revisoes"]]
     raw["normalizacoes"] = str((base / raw["normalizacoes"]).resolve())
     raw["ids_cursos"] = str((base / raw["ids_cursos"]).resolve())
+    raw["vinculos_centros"] = str((base / raw["vinculos_centros"]).resolve())
     raw["datasets"]["departamentos"]["revisoes"][-1] = str(
         (ROOT / "reviews" / "2026-10-16-departamentos" / "ctc" / "revisao.json").resolve()
     )
