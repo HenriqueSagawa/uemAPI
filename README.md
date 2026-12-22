@@ -61,7 +61,7 @@ Duas decisões de projeto explicam boa parte do que você vai encontrar aqui.
 
 **Cada registro diz de onde veio.** O campo `fonte` traz o identificador da fonte, a URL da página consultada e o momento exato da consulta, com fuso horário. Se um dado parecer estranho, você sabe onde conferir.
 
-**Dado não comprovado fica `null`.** A API não preenche por semelhança de nome nem por dedução. Se ninguém verificou a qual centro um curso pertence, o campo é `null`, e não um palpite que pareça razoável. Isso deixa algumas lacunas visíveis no snapshot atual, que estão listadas com todas as letras em [Limitações conhecidas](#limitações-conhecidas).
+**Dado não comprovado fica `null`.** A API não preenche por semelhança de nome nem por dedução. Se ninguém verificou a qual departamento um curso pertence, o campo é `null`, e não um palpite que pareça razoável. Isso deixa algumas lacunas visíveis no snapshot atual, que estão listadas com todas as letras em [Limitações conhecidas](#limitações-conhecidas).
 
 ### O que está publicado na v0.2.0
 
@@ -143,6 +143,9 @@ curl http://127.0.0.1:8000/v1/centros/ctc
 
 # Departamentos de um centro
 curl "http://127.0.0.1:8000/v1/departamentos?centro=CCE"
+
+# Cursos de um centro
+curl "http://127.0.0.1:8000/v1/cursos?centro=CTC"
 
 # Cursos de um câmpus
 curl "http://127.0.0.1:8000/v1/cursos?campus=cau"
@@ -512,7 +515,7 @@ Lista os 67 cursos presenciais de graduação.
 | Parâmetro | Descrição |
 | --- | --- |
 | `campus` | ID do câmpus. Ex.: `sede`, `cau`. |
-| `centro` | Sigla do centro. Com o snapshot atual o resultado é sempre vazio. |
+| `centro` | Sigla do centro. Ex.: `CTC`. |
 | `grau` | Texto exato do campo `grau`. Ex.: `Médico`. Acentos contam. |
 | `modalidade` | Hoje todos os registros são `presencial`. |
 
@@ -537,7 +540,7 @@ Os filtros se combinam: `?campus=cau&modalidade=presencial` devolve os 11 cursos
       "grau": "Engenheiro Agrônomo",
       "modalidade": "presencial",
       "campus_id": "cau",
-      "centro_sigla": null,
+      "centro_sigla": "CCA",
       "departamento_sigla": null
     },
     {
@@ -553,7 +556,7 @@ Os filtros se combinam: `?campus=cau&modalidade=presencial` devolve os 11 cursos
       "grau": "Arquiteto e Urbanista",
       "modalidade": "presencial",
       "campus_id": "cau",
-      "centro_sigla": null,
+      "centro_sigla": "CTC",
       "departamento_sigla": null
     }
   ],
@@ -586,7 +589,7 @@ Devolve um curso pelo `id`, no formato `<campus>-<nome-sem-acentos-com-hifens>`.
   "grau": "Bacharel em Ciência da Computação",
   "modalidade": "presencial",
   "campus_id": "sede",
-  "centro_sigla": null,
+  "centro_sigla": "CTC",
   "departamento_sigla": null
 }
 ```
@@ -790,7 +793,7 @@ Todo registro, de qualquer conjunto, tem estes campos:
 | `grau` | `string` \| `null` | Grau como observado na página do curso. Não é uma classificação normalizada. |
 | `modalidade` | `string` \| `null` | Hoje sempre `presencial`. |
 | `campus_id` | `string` \| `null` | ID do câmpus. |
-| `centro_sigla` | `string` \| `null` | Hoje é `null` em todos os registros. |
+| `centro_sigla` | `string` \| `null` | Sigla do centro ao qual o curso é vinculado. |
 | `departamento_sigla` | `string` \| `null` | Hoje é `null` em todos os registros. |
 
 ### Restaurante Universitário
@@ -881,6 +884,16 @@ erDiagram
 | `car`, Cidade Gaúcha | 1 |
 | `crn`, Diamante do Norte | 0 |
 
+| Centro | Cursos |
+| --- | ---: |
+| `CTC` | 24 |
+| `CCH` | 16 |
+| `CCS` | 8 |
+| `CCE` | 6 |
+| `CCA` | 5 |
+| `CSA` | 5 |
+| `CCB` | 3 |
+
 ### Identificadores de câmpus
 
 Esta é uma regra da uemAPI, não uma tabela oficial da UEM.
@@ -923,16 +936,16 @@ Estas lacunas são conhecidas e deliberadas. Antes de reportar uma ausência com
 | O que | Consequência na API |
 | --- | --- |
 | `status` é `desconhecido` em todos os registros. | A API não diz se um curso ou departamento está ativo hoje. |
-| Os 67 cursos não têm `centro_sigla` nem `departamento_sigla`. | `GET /v1/cursos?centro=...` sempre devolve lista vazia. |
+| Os 67 cursos não têm `departamento_sigla`. | A API informa o centro do curso, mas não o departamento. |
 | Os 49 departamentos não têm `campus_id`. | `GET /v1/departamentos?campus=...` sempre devolve lista vazia. |
-| Os vínculos entre curso, centro e departamento não foram comprovados em fonte. | Preferiu-se `null` a inferir por semelhança de nome. |
+| `fonte` de um curso aponta para a página da PEN, que não informa o centro. | A evidência do centro está em [`reviews/2026-12-22-vinculos-centros/`](reviews/2026-12-22-vinculos-centros/README.md). |
 | `endereco` é `null` em todos os câmpus. | A fonte consultada não traz endereços. |
 | Três cursos têm `grau: null`: `cau-tecnologia-em-gastronomia`, `sede-ciencias-biologicas` e `sede-musica`. | A página desses cursos tem blocos acadêmicos ambíguos, e o grau só é preenchido quando há exatamente um. |
 | `grau` tem 54 valores distintos (fora o `null`), que misturam categorias ("Bacharelado") e títulos profissionais ("Médico", "Engenheiro Agrícola"). | Não use o campo como classificação. Ele reproduz o que a página traz. |
 | Engenharia Agrícola aparece com grau divergente do projeto pedagógico vinculado. | O valor observado foi mantido e a divergência está registrada nas revisões. |
 | Cursos EaD não estão incluídos. | Os 67 registros são só presenciais. O portal da UEM resume 80 cursos, e essa diferença de contagem ainda não foi reconciliada. |
 | Turnos e habilitações não viram registros próprios. | Um curso com vários turnos continua sendo um único registro. |
-| A completude e a atualidade das listas de departamentos não foram verificadas. | Pode haver departamentos que ainda não estão na lista. |
+| A lista de departamentos segue as páginas da PLD, que não trazem Enfermagem (DEN), Psicologia (DPI) e Engenharia Química (DEQ). | Os três não aparecem em `/v1/departamentos` nem no detalhe do centro. |
 | Nomes de centros vêm em maiúsculas. | É a forma da fonte, preservada. |
 | O ano das datas do cardápio do RU é inferido. | A página mostra só `dd/mm`; `ano_inferido` é sempre `true`. |
 | A página do RU às vezes repete uma data em duas linhas. | As linhas repetidas vão para `dias_descartados`, e `dias` pode ter menos de cinco dias. |
@@ -1098,6 +1111,7 @@ Cada lote em [`reviews/`](reviews) registra as capturas por hash, além das pré
 | [2026-10-17, cursos](reviews/2026-10-17-cursos/README.md) | 67 detalhes do índice presencial da PEN. |
 | [2026-10-22, pendências](reviews/2026-10-22-pendencias/README.md) | Resolução do DEM e de Engenharia Agrícola com fontes de apoio. |
 | [2026-11-20, publicação](reviews/2026-11-20-publicacao/README.md) | Aprovação do snapshot v0.1.0. |
+| [2026-12-22, vínculos](reviews/2026-12-22-vinculos-centros/README.md) | Centro dos 67 cursos, com evidência oficial por curso. |
 | [RU, publicação](reviews/ru-publicacao/README.md) | Aprovação permanente da atualização automática do cardápio do RU. |
 | [2026-12-07, RU](reviews/ru/2026-12-07/) | Primeira captura publicada do RU: cardápio de 07/12 a 11/12 e operacional revisado. |
 
@@ -1169,7 +1183,7 @@ Vale saber antes de colocar a uemAPI no caminho crítico de alguma coisa.
 Itens previstos, sem alterar automaticamente o snapshot publicado:
 
 1. Ampliar a cobertura para os cursos EaD e definir a unidade de oferta, turno e habilitação.
-2. Comprovar os vínculos entre cursos, centros e departamentos antes de preenchê-los. Isso destrava os filtros que hoje devolvem vazio.
+2. Comprovar o departamento de cada curso e o câmpus de cada departamento antes de preenchê-los.
 3. Revisar a completude e a atualidade das listas de departamentos.
 4. Rever as fontes dentro do intervalo de 180 dias e registrar novas decisões antes de substituir qualquer dado.
 5. Definir um alvo de deploy para que o cardápio semanal do RU chegue à API sem reinício manual.

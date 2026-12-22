@@ -67,6 +67,14 @@ publicados. O escopo, as contagens e as limitações estão em
 [`reviews/2026-11-20-publicacao/`](../reviews/2026-11-20-publicacao/README.md).
 A aprovação não constitui licença geral nem valida coleta futura sem nova revisão.
 
+## Vínculo dos cursos com os centros
+
+Em 22 de dezembro de 2026, o centro dos 67 cursos presenciais foi comprovado nos
+projetos pedagógicos vinculados na PEN e em páginas e resoluções dos centros. As
+fontes de apoio entraram no catálogo como `candidate`, e a evidência de cada curso
+está em [`reviews/2026-12-22-vinculos-centros/`](../reviews/2026-12-22-vinculos-centros/README.md).
+O SIGAA público não devolveu cursos de graduação na consulta feita nessa data.
+
 ## Restaurante Universitário (v0.2.0)
 
 A fonte `ru_uem` foi incluída no catálogo durante a implementação do RU e
