@@ -177,7 +177,10 @@ curl http://127.0.0.1:8000/v1/ru/cardapio
 # Um curso específico
 curl http://127.0.0.1:8000/v1/cursos/sede-ciencia-da-computacao
 
-# Filtro com acento: deixe o curl codificar o valor
+# Busca por parte do nome, com ou sem acento
+curl "http://127.0.0.1:8000/v1/cursos?q=comput"
+
+# Valor com acento: deixe o curl codificar o valor
 curl -G http://127.0.0.1:8000/v1/cursos \
   --data-urlencode "campus=sede" \
   --data-urlencode "grau=Médico"
@@ -245,8 +248,8 @@ console.log(`${meta.total} cursos`, data.map((curso) => curso.nome));
 | **Paginação** | `page` (a partir de 1) e `page_size` (padrão 50, máximo 100). Listas devolvem `{ "data": [...], "meta": {...} }`. |
 | **Ordenação** | Fixa: por `nome` (sem diferenciar maiúsculas de minúsculas) e, em caso de empate, por `id`. Não há parâmetro de ordenação. |
 | **Maiúsculas e minúsculas** | Ignoradas em identificadores de rota e em filtros. `/v1/campi/CRC` e `/v1/campi/crc` devolvem o mesmo registro. |
-| **Filtros** | Comparação exata de texto, combinados com `E` quando mais de um é informado. Não há busca parcial nem busca textual. |
-| **Acentos** | Importam. `grau=Médico` encontra o curso de Medicina, `grau=medico` não encontra nada. |
+| **Filtros** | Comparam o valor inteiro do campo e são combinados com `E` quando mais de um é informado. Para buscar por parte do nome, use `q` em `/v1/cursos` e `/v1/departamentos`. |
+| **Acentos** | Ignorados em filtros e na busca `q`: `grau=Médico` e `grau=medico` encontram o curso de Medicina. Nos identificadores de rota, os acentos ainda contam. |
 | **Valores vazios** | Um filtro informado e vazio (`?campus=`) é rejeitado com 422. |
 | **Proveniência** | Todo registro carrega `fonte` com `source_id`, `url` e `consultado_em`. |
 | **Situação** | Todo registro tem `status`: `ativo`, `inativo` ou `desconhecido`. Hoje todos estão como `desconhecido`. |
@@ -285,9 +288,9 @@ curl "http://127.0.0.1:8000/v1/campi?page=9"
 | `GET` | [`/v1/campi/{id}`](#get-v1campiid) | Um câmpus | |
 | `GET` | [`/v1/centros`](#get-v1centros) | Lista de centros | |
 | `GET` | [`/v1/centros/{sigla}`](#get-v1centrossigla) | Um centro, com seus departamentos | |
-| `GET` | [`/v1/departamentos`](#get-v1departamentos) | Lista de departamentos | `centro`, `campus` |
+| `GET` | [`/v1/departamentos`](#get-v1departamentos) | Lista de departamentos | `centro`, `campus`, `q` |
 | `GET` | [`/v1/departamentos/{sigla}`](#get-v1departamentossigla) | Um departamento | |
-| `GET` | [`/v1/cursos`](#get-v1cursos) | Lista de cursos | `campus`, `centro`, `grau`, `modalidade` |
+| `GET` | [`/v1/cursos`](#get-v1cursos) | Lista de cursos | `campus`, `centro`, `grau`, `modalidade`, `q` |
 | `GET` | [`/v1/cursos/{id}`](#get-v1cursosid) | Um curso | |
 | `GET` | [`/v1/ru`](#get-v1ru) | Cardápio e informações operacionais do RU | |
 | `GET` | [`/v1/ru/cardapio`](#get-v1rucardapio) | Só o cardápio da semana | |
@@ -445,6 +448,7 @@ Lista os 49 departamentos.
 | --- | --- |
 | `centro` | Sigla do centro. Ex.: `CCE`. |
 | `campus` | ID do câmpus. Ex.: `sede`. Com o snapshot atual o resultado é sempre vazio (veja [Limitações](#limitações-conhecidas)). |
+| `q` | Busca por parte do nome, sem diferenciar acentos nem maiúsculas. Ex.: `informat`. Com mais de um termo, todos precisam aparecer no nome, em qualquer ordem. |
 
 <details>
 <summary>Exemplo: <code>/v1/departamentos?centro=CCE&amp;page_size=3</code></summary>
@@ -535,8 +539,9 @@ Lista os 67 cursos presenciais de graduação.
 | --- | --- |
 | `campus` | ID do câmpus. Ex.: `sede`, `cau`. |
 | `centro` | Sigla do centro. Ex.: `CTC`. |
-| `grau` | Texto exato do campo `grau`. Ex.: `Médico`. Acentos contam. |
+| `grau` | Texto completo do campo `grau`. Ex.: `Médico` ou `medico`. |
 | `modalidade` | Hoje todos os registros são `presencial`. |
+| `q` | Busca por parte do nome, sem diferenciar acentos nem maiúsculas. Ex.: `comput`. Com mais de um termo, todos precisam aparecer no nome, em qualquer ordem. |
 
 Os filtros se combinam: `?campus=cau&modalidade=presencial` devolve os 11 cursos de Umuarama.
 
@@ -1203,7 +1208,7 @@ Vale saber antes de colocar a uemAPI no caminho crítico de alguma coisa.
 - **Não há autenticação nem limite de requisições.** A aplicação não implementa nenhum dos dois. Se for expor sua própria instância na internet, ponha um proxy reverso na frente.
 - **A API é somente leitura.** Não há rotas de escrita.
 - **Os dados acadêmicos são um retrato de outubro de 2026.** Mudanças na UEM só chegam ao snapshot por um novo ciclo de captura, revisão e geração. Só o cardápio do RU tem atualização automática, e ela só chega à API depois de um reinício ou redeploy, que a Vercel faz a cada push na `main`.
-- **Não há busca textual, ordenação configurável nem filtro parcial.**
+- **A busca `q` olha só o nome de cursos e departamentos.** Não há correção de digitação, ordenação por relevância nem ordenação configurável.
 
 <br>
 
