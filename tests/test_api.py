@@ -111,6 +111,64 @@ async def test_details_filters_and_errors(data_dir: Path):
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("path", "total"),
+    [
+        ("/v1/cursos?grau=Médico", 1),
+        ("/v1/cursos?grau=medico", 1),
+        ("/v1/cursos?grau=MÉDICO", 1),
+        ("/v1/cursos?grau=medic", 0),
+        ("/v1/cursos?modalidade=Présencial", 2),
+        ("/v1/cursos?campus=SEDÉ&centro=çtc", 1),
+        ("/v1/cursos?q=comput", 1),
+        ("/v1/cursos?q=CIENCIA", 1),
+        ("/v1/cursos?q=ciência", 1),
+        ("/v1/cursos?q=computacao%20%20ciencia", 1),
+        ("/v1/cursos?q=ciencia%20medicina", 0),
+        ("/v1/cursos?q=comput&campus=sede", 1),
+        ("/v1/cursos?q=comput&grau=medico", 0),
+        ("/v1/cursos?q=inexistente", 0),
+        ("/v1/cursos?q=%20", 0),
+        ("/v1/departamentos?q=informatica", 1),
+        ("/v1/departamentos?q=INFORMÁT&centro=ctc", 1),
+        ("/v1/departamentos?q=comput", 0),
+        ("/v1/departamentos?campus=sédé", 1),
+    ],
+)
+async def test_tolerant_filters_and_search(data_dir: Path, path: str, total: int):
+    cursos = data_dir / "cursos.json"
+    records = json.loads(cursos.read_text(encoding="utf-8"))
+    medicina = {
+        **records[0],
+        "id": "sede-medicina",
+        "nome": "Medicina",
+        "grau": "Médico",
+        "centro_sigla": None,
+        "departamento_sigla": None,
+    }
+    cursos.write_text(json.dumps([*records, medicina], ensure_ascii=False), encoding="utf-8")
+
+    app = create_app(Settings(data_dir=data_dir))
+    async with app.router.lifespan_context(app):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.get(path)
+            assert response.status_code == 200
+            assert response.json()["meta"]["total"] == total
+            assert len(response.json()["data"]) == total
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("resource", ["cursos", "departamentos"])
+async def test_empty_search_is_rejected(data_dir: Path, resource: str):
+    app = create_app(Settings(data_dir=data_dir))
+    async with app.router.lifespan_context(app):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.get(f"/v1/{resource}?q=")
+            assert response.status_code == 422
+            assert response.json()["error"]["code"] == "validation_error"
+
+
+@pytest.mark.anyio
 async def test_duplicate_campus_acronym_prevents_publication(data_dir: Path):
     path = data_dir / "campi.json"
     records = json.loads(path.read_text(encoding="utf-8"))
