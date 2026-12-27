@@ -19,6 +19,14 @@ projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - CORS liberado para qualquer origem, só com `GET` e sem credenciais: páginas web
   podem chamar a API direto do navegador, e as respostas de erro também são
   legíveis.
+- Parâmetro `q` em `/v1/cursos` e `/v1/departamentos`, que busca por parte do nome
+  sem diferenciar acentos nem maiúsculas. `?q=comput` encontra Ciência da
+  Computação.
+
+### Alterado
+
+- Os filtros de `/v1/cursos` e `/v1/departamentos` passam a ignorar acentos:
+  `grau=medico` e `grau=Médico` devolvem o mesmo resultado.
 
 ### Documentação
 

@@ -7,7 +7,7 @@ from app.api.v1.responses import DETAIL_ERRORS, LIST_ERRORS
 from app.core.errors import ApiError
 from app.schemas.common import Page
 from app.schemas.curso import Curso
-from app.services.queries import paginate
+from app.services.queries import paginate, same_text, search_by_name
 
 router = APIRouter(prefix="/cursos", tags=["Cursos"])
 
@@ -21,26 +21,19 @@ async def list_cursos(
     centro: Annotated[str | None, Query(min_length=1)] = None,
     grau: Annotated[str | None, Query(min_length=1)] = None,
     modalidade: Annotated[str | None, Query(min_length=1)] = None,
+    q: Annotated[str | None, Query(min_length=1)] = None,
 ):
     records = snapshot.cursos
     if campus is not None:
-        records = tuple(item for item in records if item.campus_id == campus.casefold())
+        records = tuple(item for item in records if same_text(item.campus_id, campus))
     if centro is not None:
-        records = tuple(
-            item
-            for item in records
-            if item.centro_sigla and item.centro_sigla.casefold() == centro.casefold()
-        )
+        records = tuple(item for item in records if same_text(item.centro_sigla, centro))
     if grau is not None:
-        records = tuple(
-            item for item in records if item.grau and item.grau.casefold() == grau.casefold()
-        )
+        records = tuple(item for item in records if same_text(item.grau, grau))
     if modalidade is not None:
-        records = tuple(
-            item
-            for item in records
-            if item.modalidade and item.modalidade.casefold() == modalidade.casefold()
-        )
+        records = tuple(item for item in records if same_text(item.modalidade, modalidade))
+    if q is not None:
+        records = search_by_name(records, q)
     return paginate(records, page, page_size)
 
 
